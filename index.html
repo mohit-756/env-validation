@@ -43,6 +43,7 @@
             <li><a href="#overview" class="site-nav__link" data-nav-link="overview">Overview</a></li>
             <li><a href="#evolution" class="site-nav__link" data-nav-link="evolution">Evolution</a></li>
             <li><a href="#modes" class="site-nav__link" data-nav-link="modes">Modes</a></li>
+            <li><a href="#demo" class="site-nav__link" data-nav-link="demo">Demo</a></li>
             <li><a href="#validation" class="site-nav__link" data-nav-link="validation">Validation</a></li>
             <li><a href="#safety" class="site-nav__link" data-nav-link="safety">Safety</a></li>
             <li><a href="#evidence" class="site-nav__link" data-nav-link="evidence">Evidence</a></li>
@@ -95,6 +96,7 @@
             <li><a href="#overview" class="mobile-drawer__link" data-drawer-link>Overview</a></li>
             <li><a href="#evolution" class="mobile-drawer__link" data-drawer-link>Evolution</a></li>
             <li><a href="#modes" class="mobile-drawer__link" data-drawer-link>Modes</a></li>
+            <li><a href="#demo" class="mobile-drawer__link" data-drawer-link>Demo</a></li>
             <li><a href="#validation" class="mobile-drawer__link" data-drawer-link>Validation</a></li>
             <li><a href="#safety" class="mobile-drawer__link" data-drawer-link>Safety</a></li>
             <li><a href="#evidence" class="mobile-drawer__link" data-drawer-link>Evidence</a></li>
@@ -132,6 +134,7 @@
 
             <div class="hero-actions">
               <a href="#why-it-exists" class="btn-primary">Explore the Tool</a>
+              <a href="#demo" class="btn-secondary-dark">Explore Interactive Demo</a>
               <a href="https://github.com/mohit-756/Environment-Validation-Tool" target="_blank" rel="noopener noreferrer" class="btn-secondary-dark">View GitHub Repository</a>
             </div>
           </div>
@@ -668,6 +671,250 @@
             Manual MRT pairing confirms only the relationship between runtimes. All normal validation checks
             continue after pairing.
           </p>
+        </div>
+      </section>
+
+      <!-- SECTION 4B: SANITIZED INTERACTIVE DEMO -->
+      <section id="demo" class="section-surface" data-section="demo">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="demo-badge">SANITIZED INTERACTIVE DEMO</span>
+            <p class="demo-notice" role="note">
+              &ldquo;This browser demo uses fixed illustrative data only. It does not contact servers, execute PowerShell, validate an environment, or modify configuration.&rdquo;
+            </p>
+            <h2 class="section-title">See the Version 5 workflow in action</h2>
+            <p class="section-lead">
+              Explore how Migration Validator turns selected environment data into structured findings, exact differences, recommended actions, and reusable evidence.
+            </p>
+          </div>
+
+          <div class="demo-shell reveal" id="demo-shell">
+            <!-- Top Controls Bar -->
+            <div class="demo-toolbar">
+              <div class="demo-mode-group" role="group" aria-label="Validation mode">
+                <button
+                  type="button"
+                  class="demo-mode-btn"
+                  id="demo-mode-single"
+                  data-demo-mode="single"
+                  aria-pressed="false"
+                >
+                  Single-Server
+                </button>
+                <button
+                  type="button"
+                  class="demo-mode-btn is-active"
+                  id="demo-mode-compare"
+                  data-demo-mode="compare"
+                  aria-pressed="true"
+                >
+                  Reference-to-Target
+                </button>
+              </div>
+
+              <div class="demo-action-group">
+                <button type="button" class="btn-primary demo-run-btn" id="demo-run-btn">
+                  Run Sample Validation
+                </button>
+                <button type="button" class="demo-btn-secondary" id="demo-skip-btn" hidden>
+                  Show Results
+                </button>
+                <button type="button" class="demo-btn-secondary" id="demo-reset-btn">
+                  Reset Demo
+                </button>
+              </div>
+            </div>
+
+            <!-- Fixed Sanitized Identifiers -->
+            <div class="demo-identifiers" aria-label="Fixed sanitized sample identifiers">
+              <div class="demo-id-pill">
+                <span class="demo-id-pill__label">Customer</span>
+                <code class="demo-id-pill__val">SAMPLE</code>
+              </div>
+              <div class="demo-id-pill" id="demo-ref-pill">
+                <span class="demo-id-pill__label">Reference</span>
+                <code class="demo-id-pill__val">ref-server</code>
+              </div>
+              <div class="demo-id-pill">
+                <span class="demo-id-pill__label">Target</span>
+                <code class="demo-id-pill__val">target-server</code>
+              </div>
+              <div class="demo-id-pill">
+                <span class="demo-id-pill__label">Applications</span>
+                <code class="demo-id-pill__val">APP-A, APP-B</code>
+              </div>
+            </div>
+
+            <!-- Simulated Collection & Validation Sequence -->
+            <div class="demo-sequence" aria-live="polite" aria-atomic="false">
+              <div class="demo-sequence__header">
+                <span class="demo-sequence__title">Simulated Collection &amp; Validation Sequence</span>
+                <span class="demo-sequence__status" id="demo-sequence-status">Idle &middot; Select a mode and run sample validation</span>
+              </div>
+              <ol class="demo-steps" id="demo-steps-list">
+                <li class="demo-step" data-demo-step="0">
+                  <span class="demo-step__tag">Simulated step 01</span>
+                  <span class="demo-step__text">Inspect OS, hostname, CPU, memory, and disk capacity</span>
+                  <span class="demo-step__state" data-step-state>Pending</span>
+                </li>
+                <li class="demo-step" data-demo-step="1">
+                  <span class="demo-step__tag">Simulated step 02</span>
+                  <span class="demo-step__text">Discover Mule services, runtime roots, and MRT versions</span>
+                  <span class="demo-step__state" data-step-state>Pending</span>
+                </li>
+                <li class="demo-step" data-demo-step="2">
+                  <span class="demo-step__tag">Simulated step 03</span>
+                  <span class="demo-step__text">Parse wrapper.conf (memory, JMX/RMI, CPS, Oracle JDBC, GC)</span>
+                  <span class="demo-step__state" data-step-state>Pending</span>
+                </li>
+                <li class="demo-step" data-demo-step="3">
+                  <span class="demo-step__tag">Simulated step 04</span>
+                  <span class="demo-step__text">Check ActiveMQ listener ports and CPS properties endpoint</span>
+                  <span class="demo-step__state" data-step-state>Pending</span>
+                </li>
+                <li class="demo-step" data-demo-step="4">
+                  <span class="demo-step__tag">Simulated step 05</span>
+                  <span class="demo-step__text">Validate Java temp folder, JConn_CPS subfolders, and log freshness</span>
+                  <span class="demo-step__state" data-step-state>Pending</span>
+                </li>
+                <li class="demo-step" data-demo-step="5">
+                  <span class="demo-step__tag">Simulated step 06</span>
+                  <span class="demo-step__text">Classify findings into PASS, INFO, WARNING, and FAIL</span>
+                  <span class="demo-step__state" data-step-state>Pending</span>
+                </li>
+                <li class="demo-step" data-demo-step="6">
+                  <span class="demo-step__tag">Simulated step 07</span>
+                  <span class="demo-step__text">Assemble engineering TXT and executive HTML evidence</span>
+                  <span class="demo-step__state" data-step-state>Pending</span>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Interactive Results Panel -->
+            <div class="demo-results" id="demo-results" hidden>
+              <div class="demo-tabs" role="tablist" aria-label="Sample validation output sections">
+                <button type="button" class="demo-tab is-active" role="tab" id="demo-tab-btn-summary" aria-selected="true" aria-controls="demo-tab-summary" data-demo-tab="summary">Summary</button>
+                <button type="button" class="demo-tab" role="tab" id="demo-tab-btn-services" aria-selected="false" aria-controls="demo-tab-services" data-demo-tab="services" tabindex="-1">Services</button>
+                <button type="button" class="demo-tab" role="tab" id="demo-tab-btn-wrapper" aria-selected="false" aria-controls="demo-tab-wrapper" data-demo-tab="wrapper" tabindex="-1">wrapper.conf</button>
+                <button type="button" class="demo-tab" role="tab" id="demo-tab-btn-differences" aria-selected="false" aria-controls="demo-tab-differences" data-demo-tab="differences" tabindex="-1">Differences</button>
+                <button type="button" class="demo-tab" role="tab" id="demo-tab-btn-actions" aria-selected="false" aria-controls="demo-tab-actions" data-demo-tab="actions" tabindex="-1">Recommended Actions</button>
+                <button type="button" class="demo-tab" role="tab" id="demo-tab-btn-evidence" aria-selected="false" aria-controls="demo-tab-evidence" data-demo-tab="evidence" tabindex="-1">Evidence Preview</button>
+              </div>
+
+              <div class="demo-tabpanel" role="tabpanel" id="demo-tab-summary" aria-labelledby="demo-tab-btn-summary" data-demo-panel="summary"></div>
+              <div class="demo-tabpanel" role="tabpanel" id="demo-tab-services" aria-labelledby="demo-tab-btn-services" data-demo-panel="services" hidden></div>
+              <div class="demo-tabpanel" role="tabpanel" id="demo-tab-wrapper" aria-labelledby="demo-tab-btn-wrapper" data-demo-panel="wrapper" hidden></div>
+              <div class="demo-tabpanel" role="tabpanel" id="demo-tab-differences" aria-labelledby="demo-tab-btn-differences" data-demo-panel="differences" hidden></div>
+              <div class="demo-tabpanel" role="tabpanel" id="demo-tab-actions" aria-labelledby="demo-tab-btn-actions" data-demo-panel="actions" hidden></div>
+              <div class="demo-tabpanel" role="tabpanel" id="demo-tab-evidence" aria-labelledby="demo-tab-btn-evidence" data-demo-panel="evidence" hidden>
+                <div class="demo-evidence-actions">
+                  <button type="button" class="demo-btn-secondary" id="demo-view-html-btn">
+                    View Sample HTML Evidence
+                  </button>
+                  <button type="button" class="demo-btn-secondary" id="demo-view-txt-btn">
+                    View Sample TXT Evidence
+                  </button>
+                  <button type="button" class="demo-btn-secondary" id="demo-copy-summary-btn">
+                    Copy Sample Summary
+                  </button>
+                  <span class="demo-copy-feedback" id="demo-copy-feedback" aria-live="polite"></span>
+                </div>
+                <div id="demo-evidence-overview"></div>
+              </div>
+            </div>
+
+            <!-- Controlled Actions Separation -->
+            <div class="demo-controlled">
+              <div class="demo-controlled__header">
+                <h3 class="demo-controlled__title">How controlled actions are separated</h3>
+                <p class="demo-controlled__lead">
+                  Read / Validate never modifies Target configuration. Target-side actions remain separate, permission-gated, and disabled in this browser demo.
+                </p>
+              </div>
+              <div class="demo-controlled__grid">
+                <div class="demo-controlled__card">
+                  <div class="demo-controlled__card-top">
+                    <div>
+                      <span class="demo-controlled__name">Apply Memory Updates</span>
+                      <span class="demo-controlled__scope">Four-property allowlist only</span>
+                    </div>
+                    <div class="demo-disabled-wrap">
+                      <button
+                        type="button"
+                        class="demo-btn-disabled"
+                        disabled
+                        aria-describedby="demo-tip-memory"
+                      >
+                        Apply Memory Updates <span class="demo-only-tag">DEMO ONLY</span>
+                      </button>
+                      <span class="demo-tooltip" role="tooltip" id="demo-tip-memory">
+                        Disabled in browser demo. In Version 5, this requires explicit confirmation and updates only existing memory values on target-server.
+                      </span>
+                    </div>
+                  </div>
+                  <ul class="demo-controlled__list">
+                    <li>Writes only existing <code>wrapper.java.initmemory</code>, <code>wrapper.java.maxmemory</code>, <code>-XX:MetaspaceSize</code>, and <code>-XX:MaxMetaspaceSize</code></li>
+                    <li>Pre-write value recheck and semantic post-write verification</li>
+                    <li>Does not create missing properties or restart Mule services</li>
+                  </ul>
+                </div>
+
+                <div class="demo-controlled__card">
+                  <div class="demo-controlled__card-top">
+                    <div>
+                      <span class="demo-controlled__name">Configure gMSA</span>
+                      <span class="demo-controlled__scope">Staged Target-only sequence</span>
+                    </div>
+                    <div class="demo-disabled-wrap">
+                      <button
+                        type="button"
+                        class="demo-btn-disabled"
+                        disabled
+                        aria-describedby="demo-tip-gmsa"
+                      >
+                        Configure gMSA <span class="demo-only-tag">DEMO ONLY</span>
+                      </button>
+                      <span class="demo-tooltip" role="tooltip" id="demo-tip-gmsa">
+                        Disabled in browser demo. In Version 5, gMSA setup runs only on target-server across a manual reboot gate.
+                      </span>
+                    </div>
+                  </div>
+                  <ul class="demo-controlled__list">
+                    <li>Stage 1 enables <code>ActiveDirectory-PowerShell</code> and records a stage marker</li>
+                    <li>Stops and requires a manual server reboot confirmed by a newer boot time</li>
+                    <li>Stage 2 runs <code>Install-ADServiceAccount</code> and <code>Test-ADServiceAccount</code> without altering service Log On As</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Evidence Preview Modal -->
+        <div class="demo-modal" id="demo-evidence-modal" hidden>
+          <div class="demo-modal__backdrop" id="demo-modal-backdrop"></div>
+          <div
+            class="demo-modal__dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="demo-modal-title"
+          >
+            <div class="demo-modal__header">
+              <div>
+                <span class="demo-badge demo-badge--sm">LOCAL SAMPLE EVIDENCE</span>
+                <h3 class="demo-modal__title" id="demo-modal-title">Sample Evidence Preview</h3>
+              </div>
+              <button
+                type="button"
+                class="demo-modal__close"
+                id="demo-modal-close"
+                aria-label="Close evidence preview"
+              >
+                &times;
+              </button>
+            </div>
+            <div class="demo-modal__body" id="demo-modal-body"></div>
+          </div>
         </div>
       </section>
 
