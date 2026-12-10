@@ -338,157 +338,279 @@ function initShowcase() {
   initDemo(prefersReducedMotion);
 }
 
-const DEMO_DATA = {
-  compare: {
-    modeLabel: 'Reference-to-Target',
-    decision: 'VALIDATION REVIEW REQUIRED',
-    decisionTone: 'warn',
-    stepStatusDone: 'Simulated comparison complete (read-only sample data)',
-    kpis: [
-      { label: 'DECISION', val: 'REVIEW REQUIRED', tone: 'warn' },
-      { label: 'MATCHED APPS', val: '2 / 2', tone: 'pass' },
-      { label: 'MEMORY MATCH', val: '1 / 2 MRTs', tone: 'warn' },
-      { label: 'WRAPPER MATCH', val: '0 / 2', tone: 'fail' },
-      { label: 'OPERATIONAL FINDINGS', val: '1 WARNING', tone: 'warn' },
-      { label: 'TARGET CHANGES', val: '0 Files / 0 Svcs', tone: 'pass' },
+const TERMINAL_SECTIONS = [
+  {
+    title: 'Header and Quick Summary',
+    lines: [
+      '====================================================================================',
+      'MIGRATION VALIDATOR REPORT — VERSION 5',
+      '[MODE: SANITIZED BROWSER SIMULATION]',
+      '====================================================================================',
+      'Customer   : SAMPLE',
+      'Evidence ID: DEMO-20261210-001',
+      'Reference  : ref-server',
+      'Target     : target-server',
+      'Changes    : 0 Files / 0 Services Modified',
+      'Platform   : Windows',
+      'Notice     : Illustrative sample only. No server connection was made.',
+      '',
+      'QUICK SUMMARY',
+      '------------------------------------------------------------------------------------',
+      'Applications Matched  : 2/2',
+      'MRT Version           : Sample 4.x',
+      'Wrapper Match         : 1/2',
+      'Services Running      : 2/2',
+      'Operational Findings  : 1',
+      'Decision              : VALIDATION PASSED WITH WARNINGS',
     ],
-    summaryRows: [
-      { item: 'Customer / Scope', detail: 'SAMPLE · ref-server -> target-server', status: 'INFO', tone: 'info' },
-      { item: 'Server Sizing Parity', detail: 'ref-server: 8 vCPU / 32 GB RAM · target-server: 8 vCPU / 32 GB RAM', status: 'PASS', tone: 'pass' },
-      { item: 'OS & Java Runtime', detail: 'Windows Server 2022 · Java 8 (64-bit) verified on both servers', status: 'PASS', tone: 'pass' },
-      { item: 'ActiveMQ Broker', detail: 'Service Running · Port 31080 Listening', status: 'PASS', tone: 'pass' },
-      { item: 'CPS Properties Check', detail: 'http://target-server:9811/cps/api/v1/application/ji/properties?environment=Sample&label=master', status: 'PASS', tone: 'pass' },
-      { item: 'gMSA Discovery', detail: 'Detected DOMAIN\\svc_sample$ from Reference MRT StartName (staged target action available)', status: 'INFO', tone: 'info' },
-    ],
-    services: [
-      { app: 'APP-A', refSvc: 'mule_ee_app_a', tgtSvc: 'mule_ee_app_a', state: 'Running', mrt: '4.6.6', account: 'DOMAIN\\svc_sample$', status: 'PASS', tone: 'pass' },
-      { app: 'APP-B', refSvc: 'mule_ee_app_b', tgtSvc: 'mule_ee_app_b', state: 'Running', mrt: '4.6.6', account: 'DOMAIN\\svc_sample$', status: 'PASS', tone: 'pass' },
-    ],
-    wrapperRows: [
-      { app: 'APP-A', prop: 'InitMemory', refVal: '2048', tgtVal: '2048', scope: 'Memory (Allowlist)', status: 'PASS', tone: 'pass' },
-      { app: 'APP-A', prop: 'MaxMemory', refVal: '4096', tgtVal: '2048', scope: 'Memory (Allowlist)', status: 'FAIL', tone: 'fail' },
-      { app: 'APP-A', prop: 'MetaspaceSize', refVal: '256m', tgtVal: '256m', scope: 'Memory (Allowlist)', status: 'PASS', tone: 'pass' },
-      { app: 'APP-A', prop: 'MaxMetaspaceSize', refVal: '512m', tgtVal: '512m', scope: 'Memory (Allowlist)', status: 'PASS', tone: 'pass' },
-      { app: 'APP-A', prop: 'JmxPort / JmxListening', refVal: '31991', tgtVal: '31991 (Listening)', scope: 'JMX (Compare Only)', status: 'PASS', tone: 'pass' },
-      { app: 'APP-B', prop: 'OracleJdbcCompliance', refVal: 'true', tgtVal: 'Not Configured', scope: 'Manual Wrapper', status: 'FAIL', tone: 'fail' },
-      { app: 'APP-B', prop: 'CpsUseLocalFiles', refVal: 'false', tgtVal: 'false', scope: 'CPS (Compare Only)', status: 'PASS', tone: 'pass' },
-      { app: 'APP-B', prop: 'GcLogPath', refVal: 'D:\\Connect\\APP-B\\logs\\gc.log', tgtVal: 'D:\\Connect\\APP-B\\logs\\gc.log', scope: 'GC (Compare Only)', status: 'PASS', tone: 'pass' },
-    ],
-    differences: [
-      { category: 'Memory Configuration', target: 'APP-A / MaxMemory', detail: 'Reference=4096, Target=2048 (eligible for approved memory update)', status: 'FAIL', tone: 'fail' },
-      { category: 'Manual Wrapper', target: 'APP-B / OracleJdbcCompliance', detail: 'Reference=true, Target=Not Configured (requires manual wrapper.conf review)', status: 'FAIL', tone: 'fail' },
-      { category: 'Environment Build', target: 'APP-B / Temp Folder', detail: 'Target JavaTmpDir path does not exist yet on target-server', status: 'WARNING', tone: 'warn' },
-    ],
-    actions: [
-      { priority: 'Optional Target Action', title: 'Apply Memory Updates (APP-A / MaxMemory)', detail: 'Update existing wrapper.java.maxmemory from 2048 to 4096 on target-server after explicit operator approval.', status: 'FAIL', tone: 'fail' },
-      { priority: 'Manual Engineering Review', title: 'Configure OracleJdbcCompliance on APP-B', detail: 'Add -Doracle.jdbc.fanEnabled=false / compliance flag manually in target-server wrapper.conf; not auto-written by tool.', status: 'FAIL', tone: 'fail' },
-      { priority: 'Environment Build', title: 'Create missing JavaTmpDir folder for APP-B', detail: 'Provision the matching temp directory on target-server before cutover.', status: 'WARNING', tone: 'warn' },
-      { priority: 'Staged Identity Setup', title: 'Configure gMSA on target-server (2-stage)', detail: 'Enable ActiveDirectory-PowerShell, reboot target-server, then run Install-ADServiceAccount & Test-ADServiceAccount for DOMAIN\\svc_sample$.', status: 'INFO', tone: 'info' },
-    ],
-    summaryText: [
-      'ENVIRONMENT VALIDATION REPORT v5 [SANITIZED DEMO]',
-      'Mode      : Reference-to-Target',
-      'Customer  : SAMPLE',
-      'Reference : ref-server | Target : target-server',
-      'Matched   : 2/2 (APP-A, APP-B)',
-      'Memory    : 1/2 MRTs Matched (1 difference: APP-A MaxMemory 2048 vs 4096)',
-      'Manual    : APP-B OracleJdbcCompliance (Not Configured vs true)',
-      'Build     : APP-B Temp folder missing on target-server',
-      'ActiveMQ  : Running, Port 31080 Listening [PASS]',
-      'CPS API   : HTTP 200 non-empty properties [PASS]',
-      'Decision  : VALIDATION REVIEW REQUIRED (0 Files / 0 Services Modified)',
-    ].join('\n'),
   },
-  single: {
-    modeLabel: 'Single-Server',
-    decision: 'BASELINE CAPTURED (1 WARNING)',
-    decisionTone: 'pass',
-    stepStatusDone: 'Simulated single-server inventory complete (read-only sample data)',
-    kpis: [
-      { label: 'DECISION', val: 'BASELINE CAPTURED', tone: 'pass' },
-      { label: 'DISCOVERED APPS', val: '2 Running', tone: 'pass' },
-      { label: 'MEMORY CAPTURED', val: '2 / 2 MRTs', tone: 'pass' },
-      { label: 'WRAPPERS CAPTURED', val: '2 / 2', tone: 'pass' },
-      { label: 'DIFFS', val: 'N/A', tone: 'info' },
-      { label: 'TARGET CHANGES', val: '0 Files / 0 Svcs', tone: 'pass' },
+  {
+    title: 'Inventory and application mapping',
+    lines: [
+      'ENVIRONMENT INVENTORY',
+      '------------------------------------------------------------------------------------',
+      'Applications           : 2',
+      'Services               : 2',
+      'JConn_CPS Count        : 2',
+      'ActiveMQ Required      : NO',
+      'Java                   : Sample Java 8',
+      '',
+      '1. APPLICATION DISCOVERY & RUNTIME MAPPING',
+      '------------------------------------------------------------------------------------',
+      'Reference Applications : 2',
+      'Target Applications    : 2',
+      'Matched Applications   : 2',
+      'Unmatched Applications : 0',
+      '',
+      '[PASS] APP-A -> APP-A [AUTO MATCHED]',
+      '[PASS] APP-B -> APP-B [AUTO MATCHED]',
+      '',
+      'MRT RUNTIME INVENTORY',
+      '------------------------------------------------------------------------------------',
+      'APP-A                  MRT=Sample 4.x    [INFO]',
+      'APP-B                  MRT=Sample 4.x    [INFO]',
+      'MRT Version Summary    Consistent sample version [PASS]',
     ],
-    summaryRows: [
-      { item: 'Customer / Scope', detail: 'SAMPLE · target-server (Single-Server Inventory)', status: 'INFO', tone: 'info' },
-      { item: 'Server Sizing', detail: 'target-server: 8 vCPU / 32 GB RAM / 250 GB Free', status: 'PASS', tone: 'pass' },
-      { item: 'OS & Java Runtime', detail: 'Windows Server 2022 · Java 8 (64-bit) verified', status: 'PASS', tone: 'pass' },
-      { item: 'ActiveMQ Broker', detail: 'Service Running · Port 31080 Listening', status: 'PASS', tone: 'pass' },
-      { item: 'CPS Properties Check', detail: 'http://target-server:9811/cps/api/v1/application/ji/properties?environment=Sample&label=master', status: 'PASS', tone: 'pass' },
-      { item: 'gMSA Discovery', detail: 'Detected DOMAIN\\svc_sample$ on target-server MRT StartName', status: 'INFO', tone: 'info' },
-    ],
-    services: [
-      { app: 'APP-A', refSvc: 'N/A (Single-Server)', tgtSvc: 'mule_ee_app_a', state: 'Running', mrt: '4.6.6', account: 'DOMAIN\\svc_sample$', status: 'CAPTURED', tone: 'pass' },
-      { app: 'APP-B', refSvc: 'N/A (Single-Server)', tgtSvc: 'mule_ee_app_b', state: 'Running', mrt: '4.6.6', account: 'DOMAIN\\svc_sample$', status: 'CAPTURED', tone: 'pass' },
-    ],
-    wrapperRows: [
-      { app: 'APP-A', prop: 'InitMemory', refVal: '-', tgtVal: '2048', scope: 'Memory Baseline', status: 'CAPTURED', tone: 'pass' },
-      { app: 'APP-A', prop: 'MaxMemory', refVal: '-', tgtVal: '2048', scope: 'Memory Baseline', status: 'CAPTURED', tone: 'pass' },
-      { app: 'APP-A', prop: 'JmxPort / JmxListening', refVal: '-', tgtVal: '31991 (Listening)', scope: 'JMX Listener', status: 'PASS', tone: 'pass' },
-      { app: 'APP-B', prop: 'OracleJdbcCompliance', refVal: '-', tgtVal: 'Not Configured', scope: 'Wrapper Property', status: 'INFO', tone: 'info' },
-      { app: 'APP-B', prop: 'CpsUseLocalFiles', refVal: '-', tgtVal: 'false', scope: 'CPS Property', status: 'CAPTURED', tone: 'pass' },
-      { app: 'APP-B', prop: 'GcLogPath', refVal: '-', tgtVal: 'D:\\Connect\\APP-B\\logs\\gc.log', scope: 'GC Property', status: 'CAPTURED', tone: 'pass' },
-    ],
-    differences: [
-      { category: 'Single-Server Mode', target: 'Comparison', detail: 'No Reference server selected. Single-Server mode captures baseline inventory and health without parity diffs.', status: 'INFO', tone: 'info' },
-      { category: 'Environment Health', target: 'APP-B / Temp Folder', detail: 'Configured JavaTmpDir folder is missing on target-server.', status: 'WARNING', tone: 'warn' },
-    ],
-    actions: [
-      { priority: 'Environment Health', title: 'Create missing JavaTmpDir folder for APP-B', detail: 'Ensure the temp directory referenced by APP-B exists on target-server.', status: 'WARNING', tone: 'warn' },
-      { priority: 'Staged Identity Setup', title: 'Configure gMSA on target-server (if needed)', detail: 'Single-server mode can still run staged gMSA setup using DOMAIN\\svc_sample$ discovered from target-server MRTs.', status: 'INFO', tone: 'info' },
-    ],
-    summaryText: [
-      'ENVIRONMENT VALIDATION REPORT v5 [SANITIZED DEMO]',
-      'Mode      : Single-Server',
-      'Customer  : SAMPLE',
-      'Server    : target-server',
-      'MRTs      : 2 Running (APP-A, APP-B · MRT 4.6.6)',
-      'Wrappers  : 2/2 Captured',
-      'ActiveMQ  : Running, Port 31080 Listening [PASS]',
-      'CPS API   : HTTP 200 non-empty properties [PASS]',
-      'Findings  : 1 WARNING (APP-B Temp folder missing)',
-      'Decision  : BASELINE CAPTURED (0 Files / 0 Services Modified)',
-    ].join('\n'),
   },
-};
+  {
+    title: 'Services and folders',
+    lines: [
+      '2. TARGET SERVICE & ACCOUNT VALIDATION',
+      '------------------------------------------------------------------------------------',
+      'Service              State      Start Mode       Account                 Status',
+      '------------------------------------------------------------------------------------',
+      'APP-A Service        Running    Automatic        SAMPLE\\sample-app$      [PASS]',
+      'APP-B Service        Running    Delayed Auto     SAMPLE\\sample-app$      [PASS]',
+      '',
+      'Service Account Differences : [PASS] None',
+      '',
+      '3. DIRECTORY, JCONN & TEMP STRUCTURE',
+      '------------------------------------------------------------------------------------',
+      'Java runtime directory       Present on Reference and Target             [PASS]',
+      'CPS integration directory    Present on Reference and Target             [PASS]',
+      'Automation utility folder    Present on Reference and Target             [PASS]',
+      'Temp Root                    Present on Reference and Target             [PASS]',
+      'APP-A Temp Folder            Present on Reference and Target             [PASS]',
+      'APP-B Temp Folder            Missing on Target                           [WARNING]',
+      'Temp / Install Drive         Aligned                                     [PASS]',
+    ],
+  },
+  {
+    title: 'Environment, ActiveMQ, ports and CPS',
+    lines: [
+      '4. ENVIRONMENT VALIDATION',
+      '------------------------------------------------------------------------------------',
+      'Java Version          : Sample Java 8',
+      'JAVA_HOME             : [SANITIZED]',
+      'Resources             : CPU 24% | Memory 61% | Disk Free 148 GB          [PASS]',
+      '',
+      'ACTIVE MQ',
+      '------------------------------------------------------------------------------------',
+      'Installed             : NO',
+      'Status                : [INFO] Not required in this sample',
+      '',
+      'PORT COLLISION ANALYSIS',
+      '------------------------------------------------------------------------------------',
+      '[PASS] No duplicate JMX or RMI ports detected',
+      '',
+      'CPS FUNCTIONAL VALIDATION',
+      '------------------------------------------------------------------------------------',
+      'APP-A                  Non-empty sample properties response               [PASS]',
+      'APP-B                  Non-empty sample properties response               [PASS]',
+    ],
+  },
+  {
+    title: 'wrapper.conf',
+    lines: [
+      '5. WRAPPER CONFIGURATION',
+      '------------------------------------------------------------------------------------',
+      'Application   Property             Reference       Target          Status',
+      '------------------------------------------------------------------------------------',
+      'APP-A         InitMemory           1024            1024            [PASS]',
+      'APP-A         MaxMemory            4096            2048            [WARNING]',
+      'APP-A         MetaspaceSize        256m            256m            [PASS]',
+      'APP-A         MaxMetaspaceSize     512m            512m            [PASS]',
+      'APP-A         JmxPort              11992           11992           [PASS]',
+      'APP-A         RmiPort              11993           11993           [PASS]',
+      'APP-B         Selected properties  Matched         Matched         [PASS]',
+    ],
+  },
+  {
+    title: 'Logs and operational findings',
+    lines: [
+      '6. LOG ACTIVITY SUMMARY',
+      '------------------------------------------------------------------------------------',
+      'Application          Log File              Errors   Fatals   Exceptions   Status',
+      '------------------------------------------------------------------------------------',
+      'APP-A                app-a.log             0        0        0            [PASS]',
+      'APP-B                app-b.log             1        0        1            [INFO]',
+      '',
+      'LOG FRESHNESS VALIDATION',
+      '------------------------------------------------------------------------------------',
+      'APP-A                 Last Update: SAMPLE CURRENT LOG                     [PASS]',
+      'APP-B                 Last Update: SAMPLE CURRENT LOG                     [PASS]',
+      '',
+      'SERVICE START ACTIVITY — SAMPLE WINDOW',
+      '------------------------------------------------------------------------------------',
+      'APP-A Service         Starts=1                                          [INFO]',
+      'APP-B Service         Starts=0                                          [PASS]',
+      '',
+      '7. OPERATIONAL FINDINGS',
+      '------------------------------------------------------------------------------------',
+      'OutOfMemoryError      Active Log: 0   Older Log: 0                       [PASS]',
+      'BindException         Active Log: 1   Older Log: 0                       [INFO]',
+      'AccessDeniedException Active Log: 0   Older Log: 0                       [PASS]',
+      'UnknownHostException  Active Log: 0   Older Log: 0                       [PASS]',
+      'ConnectException      Active Log: 0   Older Log: 0                       [PASS]',
+      'SSLException          Active Log: 0   Older Log: 0                       [PASS]',
+      'ORA-                  Active Log: 0   Older Log: 0                       [PASS]',
+      'Permission denied     Active Log: 0   Older Log: 0                       [PASS]',
+      'FileNotFoundException Active Log: 0   Older Log: 0                       [PASS]',
+    ],
+  },
+  {
+    title: 'Differences and actions',
+    lines: [
+      '8. ENVIRONMENT DIFFERENCES',
+      '------------------------------------------------------------------------------------',
+      'Only On Reference:',
+      '  - Temp: APP-B',
+      '',
+      'Only On Target:',
+      '  None',
+      '',
+      'Required On Target:',
+      '  - Temp: APP-B',
+      '',
+      '9. FINDINGS & RECOMMENDED ACTIONS',
+      '------------------------------------------------------------------------------------',
+      '[WARNING] APP-B Temp folder is missing on Target.',
+      '[WARNING] APP-A MaxMemory differs.',
+      '[INFO] Review the sample BindException in operational context.',
+      '',
+      'Recommended review:',
+      '  1. Confirm whether APP-B requires a matching Temp folder.',
+      '  2. Review APP-A MaxMemory: Reference=4096, Target=2048.',
+      '  3. Review the sample BindException.',
+      '  4. Rerun validation after approved remediation.',
+    ],
+  },
+  {
+    title: 'Final result',
+    lines: [
+      '10. FINAL VALIDATION RESULT',
+      '------------------------------------------------------------------------------------',
+      'Application Discovery       : PASS',
+      'Services                    : PASS',
+      'Folders & Temp              : WARNING',
+      'Environment & Java          : PASS',
+      'Wrapper Comparison          : WARNING',
+      'Operational Findings        : INFO',
+      '',
+      'Decision',
+      '--------',
+      'VALIDATION PASSED WITH WARNINGS',
+      '',
+      'FINAL RESULT : VALIDATION PASSED WITH WARNINGS',
+      '====================================================================================',
+      'This sample result is not production cutover approval.',
+      '====================================================================================',
+    ],
+  },
+];
+
+const COPY_SUMMARY_TEXT = [
+  'MIGRATION VALIDATOR VERSION 5 — SAMPLE',
+  'Mode: Reference-to-Target Browser Simulation',
+  'Reference: ref-server',
+  'Target: target-server',
+  'Applications Matched: 2/2',
+  'Decision: VALIDATION PASSED WITH WARNINGS',
+  'Warnings: APP-B Temp folder; APP-A MaxMemory',
+  'Operational Findings: 1 sample BindException',
+  'Notice: Illustrative demo only. No environment was validated.',
+].join('\n');
+
+const HEADING_LINES = new Set([
+  'MIGRATION VALIDATOR REPORT — VERSION 5',
+  'QUICK SUMMARY',
+  'ENVIRONMENT INVENTORY',
+  '1. APPLICATION DISCOVERY & RUNTIME MAPPING',
+  'MRT RUNTIME INVENTORY',
+  '2. TARGET SERVICE & ACCOUNT VALIDATION',
+  '3. DIRECTORY, JCONN & TEMP STRUCTURE',
+  '4. ENVIRONMENT VALIDATION',
+  'ACTIVE MQ',
+  'PORT COLLISION ANALYSIS',
+  'CPS FUNCTIONAL VALIDATION',
+  '5. WRAPPER CONFIGURATION',
+  '6. LOG ACTIVITY SUMMARY',
+  'LOG FRESHNESS VALIDATION',
+  'SERVICE START ACTIVITY — SAMPLE WINDOW',
+  '7. OPERATIONAL FINDINGS',
+  '8. ENVIRONMENT DIFFERENCES',
+  '9. FINDINGS & RECOMMENDED ACTIONS',
+  '10. FINAL VALIDATION RESULT',
+  'FINAL RESULT : VALIDATION PASSED WITH WARNINGS',
+]);
 
 function initDemo(prefersReducedMotion) {
-  const modeSingleBtn = document.getElementById('demo-mode-single');
-  const modeCompareBtn = document.getElementById('demo-mode-compare');
   const runBtn = document.getElementById('demo-run-btn');
-  const skipBtn = document.getElementById('demo-skip-btn');
+  const readBtn = document.getElementById('demo-read-btn');
+  const showFullBtn = document.getElementById('demo-show-full-btn');
+  const pauseBtn = document.getElementById('demo-pause-btn');
+  const resumeBtn = document.getElementById('demo-resume-btn');
   const resetBtn = document.getElementById('demo-reset-btn');
-  const refPill = document.getElementById('demo-ref-pill');
-  const seqStatus = document.getElementById('demo-sequence-status');
-  const stepItems = Array.from(document.querySelectorAll('[data-demo-step]'));
-  const resultsEl = document.getElementById('demo-results');
-  const tabButtons = Array.from(document.querySelectorAll('[data-demo-tab]'));
-  const tabPanels = Array.from(document.querySelectorAll('[data-demo-panel]'));
-  const viewHtmlBtn = document.getElementById('demo-view-html-btn');
-  const viewTxtBtn = document.getElementById('demo-view-txt-btn');
+  const clearBtn = document.getElementById('demo-clear-btn');
+  const revealCounter = document.getElementById('demo-reveal-counter');
+  const demoShell = document.getElementById('demo-shell');
+
+  const terminalEl = document.getElementById('demo-terminal');
+  const terminalPlaceholder = document.getElementById('demo-terminal-placeholder');
+  const terminalOutput = document.getElementById('demo-terminal-output');
+
+  const statusPill = document.getElementById('demo-status-pill');
+  const statusText = document.getElementById('demo-status-text');
+  const progressBar = document.getElementById('demo-progressbar');
+  const progressFill = document.getElementById('demo-progress-fill');
+
+  const exportHtmlBtn = document.getElementById('demo-export-html-btn');
+  const exportTxtBtn = document.getElementById('demo-export-txt-btn');
   const copySummaryBtn = document.getElementById('demo-copy-summary-btn');
   const copyFeedback = document.getElementById('demo-copy-feedback');
+
   const modal = document.getElementById('demo-evidence-modal');
   const modalBackdrop = document.getElementById('demo-modal-backdrop');
   const modalCloseBtn = document.getElementById('demo-modal-close');
   const modalTitle = document.getElementById('demo-modal-title');
   const modalBody = document.getElementById('demo-modal-body');
 
-  if (!runBtn || !resultsEl) return;
+  if (!terminalEl || !terminalOutput) return;
 
-  let currentMode = 'compare';
+  let revealedCount = 0;
   let activeTimer = null;
+  let simState = 'ready'; // 'ready' | 'running' | 'paused' | 'completed'
   let lastFocusedEl = null;
-
-  const clearTimer = () => {
-    if (activeTimer !== null) {
-      window.clearTimeout(activeTimer);
-      activeTimer = null;
-    }
-  };
 
   const escapeHtml = (value) =>
     String(value)
@@ -497,304 +619,287 @@ function initDemo(prefersReducedMotion) {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
 
-  const statusTag = (text, tone) =>
-    `<span class="demo-status-tag demo-status-tag--${escapeHtml(tone)}">${escapeHtml(text)}</span>`;
+  const colorizeTokens = (safeText) =>
+    safeText
+      .replace(/\[PASS\]/g, '<span class="term-tok term-tok--pass">[PASS]</span>')
+      .replace(/\[INFO\]/g, '<span class="term-tok term-tok--info">[INFO]</span>')
+      .replace(/\[WARNING\]/g, '<span class="term-tok term-tok--warn">[WARNING]</span>')
+      .replace(/\[FAIL\]/g, '<span class="term-tok term-tok--fail">[FAIL]</span>');
 
-  const setActiveTab = (tabName) => {
-    tabButtons.forEach((btn) => {
-      const isSelected = btn.getAttribute('data-demo-tab') === tabName;
-      btn.classList.toggle('is-active', isSelected);
-      btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-      btn.setAttribute('tabindex', isSelected ? '0' : '-1');
-    });
-
-    tabPanels.forEach((panel) => {
-      const isMatch = panel.getAttribute('data-demo-panel') === tabName;
-      panel.hidden = !isMatch;
-    });
+  const formatTerminalLine = (line) => {
+    if (line === '') {
+      return '<div class="v5-term-line">&nbsp;</div>';
+    }
+    const safe = escapeHtml(line);
+    if (/^[=-]{20,}$/.test(line)) {
+      return `<div class="v5-term-line v5-term-line--rule">${safe}</div>`;
+    }
+    if (HEADING_LINES.has(line)) {
+      return `<div class="v5-term-line v5-term-line--heading">${colorizeTokens(safe)}</div>`;
+    }
+    if (line === 'VALIDATION PASSED WITH WARNINGS') {
+      return `<div class="v5-term-line term-tok term-tok--warn">${safe}</div>`;
+    }
+    if (line === 'Decision' || line === '--------' || line === 'Recommended review:') {
+      return `<div class="v5-term-line v5-term-line--subhead">${safe}</div>`;
+    }
+    return `<div class="v5-term-line">${colorizeTokens(safe)}</div>`;
   };
 
-  const renderResults = () => {
-    const dataset = DEMO_DATA[currentMode];
-
-    const summaryPanel = document.getElementById('demo-tab-summary');
-    if (summaryPanel) {
-      const kpisHtml = dataset.kpis
-        .map(
-          (k) => `
-          <div class="demo-kpi">
-            <span class="demo-kpi__label">${escapeHtml(k.label)}</span>
-            <span class="demo-kpi__val demo-kpi__val--${escapeHtml(k.tone)}">${escapeHtml(k.val)}</span>
-          </div>`
-        )
-        .join('');
-
-      const rowsHtml = dataset.summaryRows
-        .map(
-          (r) => `
-          <tr>
-            <td><strong>${escapeHtml(r.item)}</strong></td>
-            <td>${escapeHtml(r.detail)}</td>
-            <td>${statusTag(r.status, r.tone)}</td>
-          </tr>`
-        )
-        .join('');
-
-      summaryPanel.innerHTML = `
-        <div class="demo-kpis">${kpisHtml}</div>
-        <div class="demo-table-wrap">
-          <table class="demo-table">
-            <thead><tr><th>Check Area</th><th>Observed Sample Detail</th><th>Status</th></tr></thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>`;
-    }
-
-    const servicesPanel = document.getElementById('demo-tab-services');
-    if (servicesPanel) {
-      const rowsHtml = dataset.services
-        .map(
-          (s) => `
-          <tr>
-            <td><strong>${escapeHtml(s.app)}</strong></td>
-            <td><code>${escapeHtml(s.refSvc)}</code></td>
-            <td><code>${escapeHtml(s.tgtSvc)}</code></td>
-            <td>${escapeHtml(s.state)}</td>
-            <td>${escapeHtml(s.mrt)}</td>
-            <td><code>${escapeHtml(s.account)}</code></td>
-            <td>${statusTag(s.status, s.tone)}</td>
-          </tr>`
-        )
-        .join('');
-
-      servicesPanel.innerHTML = `
-        <div class="demo-table-wrap">
-          <table class="demo-table">
-            <thead>
-              <tr>
-                <th>App</th>
-                <th>Reference Service</th>
-                <th>Target Service</th>
-                <th>State</th>
-                <th>MRT</th>
-                <th>Service Account</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>`;
-    }
-
-    const wrapperPanel = document.getElementById('demo-tab-wrapper');
-    if (wrapperPanel) {
-      const rowsHtml = dataset.wrapperRows
-        .map(
-          (w) => `
-          <tr>
-            <td><strong>${escapeHtml(w.app)}</strong></td>
-            <td><code>${escapeHtml(w.prop)}</code></td>
-            <td><code>${escapeHtml(w.refVal)}</code></td>
-            <td><code>${escapeHtml(w.tgtVal)}</code></td>
-            <td>${escapeHtml(w.scope)}</td>
-            <td>${statusTag(w.status, w.tone)}</td>
-          </tr>`
-        )
-        .join('');
-
-      wrapperPanel.innerHTML = `
-        <div class="demo-table-wrap">
-          <table class="demo-table">
-            <thead>
-              <tr>
-                <th>App</th>
-                <th>Property</th>
-                <th>Reference</th>
-                <th>Target</th>
-                <th>Rule Scope</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-        </div>`;
-    }
-
-    const diffPanel = document.getElementById('demo-tab-differences');
-    if (diffPanel) {
-      diffPanel.innerHTML = `
-        <div class="demo-finding-list">
-          ${dataset.differences
-            .map(
-              (d) => `
-            <div class="demo-finding-item">
-              <div class="demo-finding-item__head">
-                ${statusTag(d.status, d.tone)}
-                <span>${escapeHtml(d.category)} &middot; ${escapeHtml(d.target)}</span>
-              </div>
-              <p class="demo-finding-item__detail">${escapeHtml(d.detail)}</p>
-            </div>`
-            )
-            .join('')}
-        </div>`;
-    }
-
-    const actionsPanel = document.getElementById('demo-tab-actions');
-    if (actionsPanel) {
-      actionsPanel.innerHTML = `
-        <div class="demo-finding-list">
-          ${dataset.actions
-            .map(
-              (a) => `
-            <div class="demo-finding-item">
-              <div class="demo-finding-item__head">
-                ${statusTag(a.status, a.tone)}
-                <span>${escapeHtml(a.priority)}: ${escapeHtml(a.title)}</span>
-              </div>
-              <p class="demo-finding-item__detail">${escapeHtml(a.detail)}</p>
-            </div>`
-            )
-            .join('')}
-        </div>`;
-    }
-
-    const evidenceOverview = document.getElementById('demo-evidence-overview');
-    if (evidenceOverview) {
-      evidenceOverview.innerHTML = `<pre class="demo-txt-pre">${escapeHtml(dataset.summaryText)}</pre>`;
-    }
-
-    resultsEl.hidden = false;
-    setActiveTab('summary');
+  const renderSectionNode = (section) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'v5-term-section';
+    wrapper.innerHTML = section.lines.map(formatTerminalLine).join('');
+    return wrapper;
   };
 
-  const resetSteps = () => {
-    stepItems.forEach((step) => {
-      step.classList.remove('is-running', 'is-done');
-      const stateEl = step.querySelector('[data-step-state]');
-      if (stateEl) stateEl.textContent = 'Pending';
-    });
+  const getFullTxtReport = () =>
+    TERMINAL_SECTIONS.map((sec) => sec.lines.join('\n')).join('\n\n');
+
+  const clearTimer = () => {
+    if (activeTimer !== null) {
+      window.clearTimeout(activeTimer);
+      activeTimer = null;
+    }
   };
 
-  const completeAllSteps = () => {
+  const updateStatusUI = (state, message) => {
+    const pct = Math.round((revealedCount / TERMINAL_SECTIONS.length) * 100);
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    if (progressBar) progressBar.setAttribute('aria-valuenow', String(pct));
+    if (revealCounter) {
+      revealCounter.textContent = `Section ${revealedCount} of ${TERMINAL_SECTIONS.length}`;
+    }
+
+    if (statusPill) {
+      statusPill.className = 'v5-status-pill';
+      if (state === 'running' || state === 'paused') {
+        statusPill.classList.add('v5-status-pill--validating');
+        statusPill.textContent = '[ VALIDATING ]';
+      } else if (state === 'completed') {
+        statusPill.classList.add('v5-status-pill--completed');
+        statusPill.textContent = '[ COMPLETED ]';
+      } else {
+        statusPill.classList.add('v5-status-pill--ready');
+        statusPill.textContent = '[ READY ]';
+      }
+    }
+
+    if (statusText) statusText.textContent = message;
+    if (pauseBtn) pauseBtn.disabled = state !== 'running';
+    if (resumeBtn) resumeBtn.disabled = state !== 'paused';
+  };
+
+  const appendNextSection = () => {
+    if (revealedCount >= TERMINAL_SECTIONS.length) {
+      clearTimer();
+      simState = 'completed';
+      updateStatusUI('completed', 'Sample validation finished');
+      return;
+    }
+
+    if (terminalPlaceholder) terminalPlaceholder.hidden = true;
+    terminalOutput.hidden = false;
+
+    const section = TERMINAL_SECTIONS[revealedCount];
+    terminalOutput.appendChild(renderSectionNode(section));
+    revealedCount += 1;
+
+    terminalEl.scrollTop = terminalEl.scrollHeight;
+
+    if (revealedCount >= TERMINAL_SECTIONS.length) {
+      clearTimer();
+      simState = 'completed';
+      updateStatusUI('completed', 'Sample validation finished');
+      return;
+    }
+
+    updateStatusUI('running', 'Running sanitized browser simulation');
+    activeTimer = window.setTimeout(appendNextSection, 520);
+  };
+
+  const showFullResult = () => {
     clearTimer();
-    stepItems.forEach((step) => {
-      step.classList.remove('is-running');
-      step.classList.add('is-done');
-      const stateEl = step.querySelector('[data-step-state]');
-      if (stateEl) stateEl.textContent = 'Done';
+    if (terminalPlaceholder) terminalPlaceholder.hidden = true;
+    terminalOutput.hidden = false;
+    terminalOutput.innerHTML = '';
+
+    TERMINAL_SECTIONS.forEach((sec) => {
+      terminalOutput.appendChild(renderSectionNode(sec));
     });
-    runBtn.disabled = false;
-    if (skipBtn) skipBtn.hidden = true;
-    if (seqStatus) seqStatus.textContent = DEMO_DATA[currentMode].stepStatusDone;
-    renderResults();
+
+    revealedCount = TERMINAL_SECTIONS.length;
+    simState = 'completed';
+    updateStatusUI('completed', 'Sample validation finished');
+    terminalEl.scrollTop = 0;
   };
 
   const resetDemo = () => {
     clearTimer();
-    resetSteps();
-    runBtn.disabled = false;
-    if (skipBtn) skipBtn.hidden = true;
-    resultsEl.hidden = true;
+    revealedCount = 0;
+    simState = 'ready';
+    terminalOutput.innerHTML = '';
+    terminalOutput.hidden = true;
+    if (terminalPlaceholder) terminalPlaceholder.hidden = false;
     if (copyFeedback) copyFeedback.textContent = '';
-    if (seqStatus) {
-      seqStatus.textContent = `Idle · ${DEMO_DATA[currentMode].modeLabel} mode selected`;
-    }
+    updateStatusUI('ready', 'Fixed sample data loaded');
   };
 
-  const setMode = (mode) => {
-    currentMode = mode === 'single' ? 'single' : 'compare';
-    const isSingle = currentMode === 'single';
-    if (modeSingleBtn) {
-      modeSingleBtn.classList.toggle('is-active', isSingle);
-      modeSingleBtn.setAttribute('aria-pressed', isSingle ? 'true' : 'false');
-    }
-    if (modeCompareBtn) {
-      modeCompareBtn.classList.toggle('is-active', !isSingle);
-      modeCompareBtn.setAttribute('aria-pressed', !isSingle ? 'true' : 'false');
-    }
-    if (refPill) {
-      refPill.hidden = isSingle;
-    }
-    resetDemo();
-  };
-
-  const runValidation = () => {
+  const startValidation = (shouldScroll = false) => {
     clearTimer();
-    resetSteps();
-    resultsEl.hidden = true;
-    if (copyFeedback) copyFeedback.textContent = '';
+    if (shouldScroll && demoShell) {
+      demoShell.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
+    }
 
     if (prefersReducedMotion) {
-      completeAllSteps();
+      showFullResult();
       return;
     }
 
-    runBtn.disabled = true;
-    if (skipBtn) skipBtn.hidden = false;
+    revealedCount = 0;
+    simState = 'running';
+    terminalOutput.innerHTML = '';
+    if (copyFeedback) copyFeedback.textContent = '';
+    updateStatusUI('running', 'Running sanitized browser simulation');
+    appendNextSection();
+  };
 
-    let idx = 0;
-    const advance = () => {
-      if (idx > 0 && stepItems[idx - 1]) {
-        stepItems[idx - 1].classList.remove('is-running');
-        stepItems[idx - 1].classList.add('is-done');
-        const prevState = stepItems[idx - 1].querySelector('[data-step-state]');
-        if (prevState) prevState.textContent = 'Done';
-      }
+  const pauseValidation = () => {
+    if (simState !== 'running') return;
+    clearTimer();
+    simState = 'paused';
+    updateStatusUI('paused', 'Paused sanitized browser simulation');
+  };
 
-      if (idx >= stepItems.length) {
-        completeAllSteps();
-        return;
-      }
+  const resumeValidation = () => {
+    if (simState !== 'paused') return;
+    simState = 'running';
+    updateStatusUI('running', 'Running sanitized browser simulation');
+    appendNextSection();
+  };
 
-      const currentStep = stepItems[idx];
-      currentStep.classList.add('is-running');
-      const stateEl = currentStep.querySelector('[data-step-state]');
-      if (stateEl) stateEl.textContent = 'Running';
-      if (seqStatus) {
-        seqStatus.textContent = `Simulated step ${idx + 1} of ${stepItems.length} (${DEMO_DATA[currentMode].modeLabel})`;
-      }
+  const renderHtmlDashboardPreview = () => {
+    const fullTerminalHtml = TERMINAL_SECTIONS.map(
+      (sec) => `<div class="v5-term-section">${sec.lines.map(formatTerminalLine).join('')}</div>`
+    ).join('');
 
-      idx += 1;
-      activeTimer = window.setTimeout(advance, 420);
-    };
+    return `
+      <div class="html-dash">
+        <div class="html-dash__hero">
+          <div class="html-dash__meta">MIGRATION VALIDATOR VERSION 5 &middot; SANITIZED HTML DASHBOARD PREVIEW &middot; EVIDENCE ID: DEMO-20261210-001</div>
+          <div class="html-dash__verdict">VALIDATION PASSED WITH WARNINGS</div>
+          <div class="html-dash__sub">Customer: SAMPLE &middot; Reference: ref-server (Read-Only) &middot; Target: target-server &middot; Changes: 0 Files / 0 Services Modified</div>
+        </div>
 
-    advance();
+        <div class="html-dash__tabs" role="tablist" aria-label="HTML Report Preview tabs">
+          <button type="button" class="html-dash__tab is-active" role="tab" aria-selected="true" data-html-tab="dashboard">Dashboard View</button>
+          <button type="button" class="html-dash__tab" role="tab" aria-selected="false" data-html-tab="terminal">Terminal Output</button>
+        </div>
+
+        <div data-html-panel="dashboard">
+          <div class="demo-kpis">
+            <div class="demo-kpi"><span class="demo-kpi__label">APPLICATIONS MATCHED</span><span class="demo-kpi__val demo-kpi__val--pass">2 / 2</span></div>
+            <div class="demo-kpi"><span class="demo-kpi__label">SERVICES RUNNING</span><span class="demo-kpi__val demo-kpi__val--pass">2 / 2</span></div>
+            <div class="demo-kpi"><span class="demo-kpi__label">FOLDERS &amp; TEMP</span><span class="demo-kpi__val demo-kpi__val--warn">1 WARNING</span></div>
+            <div class="demo-kpi"><span class="demo-kpi__label">WRAPPER CONFIG</span><span class="demo-kpi__val demo-kpi__val--warn">1 / 2 MATCH</span></div>
+            <div class="demo-kpi"><span class="demo-kpi__label">OPERATIONAL FINDINGS</span><span class="demo-kpi__val demo-kpi__val--info">1 INFO</span></div>
+            <div class="demo-kpi"><span class="demo-kpi__label">CHANGES APPLIED</span><span class="demo-kpi__val demo-kpi__val--pass">0 Files / 0 Svcs</span></div>
+          </div>
+
+          <h4 class="html-dash__section-title">Services &amp; Applications Matched (2/2)</h4>
+          <div class="demo-table-wrap">
+            <table class="demo-table">
+              <thead><tr><th>Application</th><th>Reference / Target Service</th><th>State</th><th>Start Mode</th><th>Account</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><strong>APP-A</strong></td><td><code>APP-A Service</code></td><td>Running</td><td>Automatic</td><td><code>SAMPLE\\sample-app$</code></td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
+                <tr><td><strong>APP-B</strong></td><td><code>APP-B Service</code></td><td>Running</td><td>Delayed Auto</td><td><code>SAMPLE\\sample-app$</code></td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="html-dash__section-title">Folders &amp; Temp Structure</h4>
+          <div class="demo-table-wrap">
+            <table class="demo-table">
+              <thead><tr><th>Directory Check</th><th>Observation</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Java runtime directory</td><td>Present on Reference and Target</td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
+                <tr><td>CPS integration directory</td><td>Present on Reference and Target</td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
+                <tr><td>Automation utility folder</td><td>Present on Reference and Target</td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
+                <tr><td>Temp Root &amp; APP-A Temp Folder</td><td>Present on Reference and Target (Drive Aligned)</td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
+                <tr><td>APP-B Temp Folder</td><td>Missing on Target</td><td><span class="demo-status-tag demo-status-tag--warn">WARNING</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="html-dash__section-title">Wrapper Configuration</h4>
+          <div class="demo-table-wrap">
+            <table class="demo-table">
+              <thead><tr><th>Application</th><th>Property</th><th>Reference</th><th>Target</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>APP-A</td><td><code>InitMemory</code></td><td><code>1024</code></td><td><code>1024</code></td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
+                <tr><td><strong>APP-A</strong></td><td><code>MaxMemory</code></td><td><code>4096</code></td><td><code>2048</code></td><td><span class="demo-status-tag demo-status-tag--warn">WARNING</span></td></tr>
+                <tr><td>APP-A</td><td><code>MetaspaceSize / MaxMetaspaceSize</code></td><td><code>256m / 512m</code></td><td><code>256m / 512m</code></td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
+                <tr><td>APP-A</td><td><code>JmxPort / RmiPort</code></td><td><code>11992 / 11993</code></td><td><code>11992 / 11993</code></td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
+                <tr><td>APP-B</td><td><code>Selected properties</code></td><td><code>Matched</code></td><td><code>Matched</code></td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="html-dash__section-title">Operational Findings, Differences &amp; Recommended Actions</h4>
+          <div class="demo-finding-list">
+            <div class="demo-finding-item">
+              <div class="demo-finding-item__head"><span class="demo-status-tag demo-status-tag--info">INFO</span><span>Operational Finding &middot; BindException</span></div>
+              <p class="demo-finding-item__detail">Active Log: 1 &middot; Older Log: 0 (review the sample BindException in operational context).</p>
+            </div>
+            <div class="demo-finding-item">
+              <div class="demo-finding-item__head"><span class="demo-status-tag demo-status-tag--warn">WARNING</span><span>Environment Difference &middot; APP-B Temp Folder</span></div>
+              <p class="demo-finding-item__detail">Only On Reference / Required On Target: Temp: APP-B. Only On Target: None.</p>
+            </div>
+            <div class="demo-finding-item">
+              <div class="demo-finding-item__head"><span class="demo-status-tag demo-status-tag--warn">ACTION</span><span>Recommended Review</span></div>
+              <p class="demo-finding-item__detail">1. Confirm APP-B Temp folder &middot; 2. Review APP-A MaxMemory (4096 vs 2048) &middot; 3. Review sample BindException &middot; 4. Rerun validation after approved remediation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-html-panel="terminal" hidden>
+          <div class="v5-terminal" style="height:380px;">
+            <div class="v5-terminal__output">${fullTerminalHtml}</div>
+          </div>
+        </div>
+      </div>
+    `;
   };
 
   const openModal = (kind) => {
     if (!modal || !modalTitle || !modalBody) return;
-    const dataset = DEMO_DATA[currentMode];
     lastFocusedEl = document.activeElement;
 
     if (kind === 'txt') {
-      modalTitle.textContent = `EnvValidation_v5_SAMPLE_${currentMode}.txt (Local Sample)`;
-      modalBody.innerHTML = `<pre class="demo-txt-pre">${escapeHtml(dataset.summaryText)}</pre>`;
+      modalTitle.textContent = 'EnvValidation_v5_SAMPLE_DEMO.txt (Sanitized Local Preview)';
+      modalBody.innerHTML = `<pre class="demo-txt-pre">${escapeHtml(getFullTxtReport())}</pre>`;
     } else {
-      modalTitle.textContent = `EnvValidation_v5_SAMPLE_${currentMode}.html (Local Sample)`;
-      const kpisHtml = dataset.kpis
-        .map(
-          (k) => `
-          <div class="demo-kpi">
-            <span class="demo-kpi__label">${escapeHtml(k.label)}</span>
-            <span class="demo-kpi__val demo-kpi__val--${escapeHtml(k.tone)}">${escapeHtml(k.val)}</span>
-          </div>`
-        )
-        .join('');
-      const diffHtml = dataset.differences
-        .map(
-          (d) => `
-          <div class="demo-finding-item">
-            <div class="demo-finding-item__head">
-              ${statusTag(d.status, d.tone)}
-              <span>${escapeHtml(d.category)} &middot; ${escapeHtml(d.target)}</span>
-            </div>
-            <p class="demo-finding-item__detail">${escapeHtml(d.detail)}</p>
-          </div>`
-        )
-        .join('');
-      modalBody.innerHTML = `
-        <div class="demo-kpis">${kpisHtml}</div>
-        <div class="demo-finding-list">${diffHtml}</div>`;
+      modalTitle.textContent = 'EnvValidation_v5_SAMPLE_DEMO.html (Sanitized Dashboard Preview)';
+      modalBody.innerHTML = renderHtmlDashboardPreview();
+
+      const modalTabs = Array.from(modalBody.querySelectorAll('[data-html-tab]'));
+      const modalPanels = Array.from(modalBody.querySelectorAll('[data-html-panel]'));
+      modalTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-html-tab');
+          modalTabs.forEach((t) => {
+            const active = t.getAttribute('data-html-tab') === target;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          modalPanels.forEach((p) => {
+            p.hidden = p.getAttribute('data-html-panel') !== target;
+          });
+        });
+      });
     }
 
     modal.hidden = false;
@@ -813,35 +918,16 @@ function initDemo(prefersReducedMotion) {
     }
   };
 
-  if (modeSingleBtn) modeSingleBtn.addEventListener('click', () => setMode('single'));
-  if (modeCompareBtn) modeCompareBtn.addEventListener('click', () => setMode('compare'));
-  runBtn.addEventListener('click', runValidation);
-  if (skipBtn) skipBtn.addEventListener('click', completeAllSteps);
+  if (runBtn) runBtn.addEventListener('click', () => startValidation(true));
+  if (readBtn) readBtn.addEventListener('click', () => startValidation(false));
+  if (showFullBtn) showFullBtn.addEventListener('click', showFullResult);
+  if (pauseBtn) pauseBtn.addEventListener('click', pauseValidation);
+  if (resumeBtn) resumeBtn.addEventListener('click', resumeValidation);
   if (resetBtn) resetBtn.addEventListener('click', resetDemo);
+  if (clearBtn) clearBtn.addEventListener('click', resetDemo);
 
-  tabButtons.forEach((btn, index) => {
-    btn.addEventListener('click', () => {
-      const targetTab = btn.getAttribute('data-demo-tab');
-      if (targetTab) setActiveTab(targetTab);
-    });
-
-    btn.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        event.preventDefault();
-        const delta = event.key === 'ArrowRight' ? 1 : -1;
-        const nextIdx = (index + delta + tabButtons.length) % tabButtons.length;
-        const nextBtn = tabButtons[nextIdx];
-        const targetTab = nextBtn.getAttribute('data-demo-tab');
-        if (targetTab) {
-          setActiveTab(targetTab);
-          nextBtn.focus();
-        }
-      }
-    });
-  });
-
-  if (viewHtmlBtn) viewHtmlBtn.addEventListener('click', () => openModal('html'));
-  if (viewTxtBtn) viewTxtBtn.addEventListener('click', () => openModal('txt'));
+  if (exportHtmlBtn) exportHtmlBtn.addEventListener('click', () => openModal('html'));
+  if (exportTxtBtn) exportTxtBtn.addEventListener('click', () => openModal('txt'));
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
   if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
 
@@ -853,11 +939,10 @@ function initDemo(prefersReducedMotion) {
 
   if (copySummaryBtn) {
     copySummaryBtn.addEventListener('click', async () => {
-      const text = DEMO_DATA[currentMode].summaryText;
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          if (copyFeedback) copyFeedback.textContent = 'Sample summary copied to clipboard';
+          await navigator.clipboard.writeText(COPY_SUMMARY_TEXT);
+          if (copyFeedback) copyFeedback.textContent = 'Sanitized sample summary copied';
         } else if (copyFeedback) {
           copyFeedback.textContent = 'Clipboard unavailable in this browser context';
         }
@@ -866,6 +951,8 @@ function initDemo(prefersReducedMotion) {
       }
     });
   }
+
+  updateStatusUI('ready', 'Fixed sample data loaded');
 }
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
