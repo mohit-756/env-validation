@@ -2099,6 +2099,45 @@ code {
   gap: 10px;
 }
 
+.demo-mode-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light-strong);
+  border-radius: var(--radius-sm);
+}
+
+.demo-mode-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.demo-mode-btn:hover {
+  color: var(--ink-primary);
+}
+
+.demo-mode-btn.is-active {
+  background: var(--blue-tint);
+  color: var(--blue-dark);
+  border-color: var(--blue-border);
+}
+
+.v5-field__readonly--muted {
+  color: #64748b;
+  font-style: italic;
+}
+
 .demo-reveal-counter {
   font-family: var(--font-mono);
   font-size: 12px;

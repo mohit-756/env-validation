@@ -691,6 +691,26 @@
           <!-- Top Playback Controls Bar -->
           <div class="demo-launch-bar reveal">
             <div class="demo-launch-bar__primary">
+              <div class="demo-mode-group" role="group" aria-label="Demo validation mode">
+                <button
+                  type="button"
+                  class="demo-mode-btn"
+                  id="demo-mode-single"
+                  data-demo-mode="single"
+                  aria-pressed="false"
+                >
+                  Single-Server (1 VM)
+                </button>
+                <button
+                  type="button"
+                  class="demo-mode-btn is-active"
+                  id="demo-mode-compare"
+                  data-demo-mode="compare"
+                  aria-pressed="true"
+                >
+                  Reference-to-Target (2 VMs)
+                </button>
+              </div>
               <button type="button" class="demo-win-btn demo-win-btn--green" id="demo-run-btn">
                 Run Sample Validation
               </button>
@@ -742,6 +762,7 @@
                     <span class="v5-field__label" id="lbl-demo-ref">Reference Server</span>
                     <div
                       class="v5-field__readonly"
+                      id="demo-ref-value"
                       role="textbox"
                       aria-readonly="true"
                       aria-labelledby="lbl-demo-ref"
@@ -752,6 +773,7 @@
                     <span class="v5-field__label" id="lbl-demo-target">Target Server</span>
                     <div
                       class="v5-field__readonly"
+                      id="demo-target-value"
                       role="textbox"
                       aria-readonly="true"
                       aria-labelledby="lbl-demo-target"
