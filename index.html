@@ -816,11 +816,11 @@
                     <ul>
                       <li>Requires a completed two-server comparison</li>
                       <li>Limited to InitMemory, MaxMemory, MetaspaceSize and MaxMetaspaceSize</li>
-                      <li>Existing properties only</li>
-                      <li>Explicit approval required</li>
-                      <li>Timestamped backup</li>
-                      <li>No service restart</li>
-                      <li>Validation must be rerun afterward</li>
+                      <li>Existing properties only; missing lines are not created</li>
+                      <li>Validates Target hostname, non-stale values, and duplicate indexes</li>
+                      <li>Preserves file encoding &amp; verifies saved values post-write</li>
+                      <li>Explicit approval required; no service restart</li>
+                      <li>Website cannot apply changes; rerun validation afterward</li>
                     </ul>
                   </div>
                 </div>
@@ -894,13 +894,13 @@
                   <span class="demo-only-badge">DEMO ONLY</span>
                 </div>
                 <ul class="demo-controlled__list">
-                  <li>Requires a completed two-server comparison</li>
+                  <li>Requires a completed two-server comparison with eligible differences</li>
                   <li>Limited to <code>InitMemory</code>, <code>MaxMemory</code>, <code>MetaspaceSize</code> and <code>MaxMetaspaceSize</code></li>
-                  <li>Existing properties only</li>
-                  <li>Explicit approval required</li>
-                  <li>Timestamped backup</li>
-                  <li>No service restart</li>
-                  <li>Validation must be rerun afterward</li>
+                  <li>Existing properties only (missing properties are never added)</li>
+                  <li>Validates Target hostname, non-stale values, and duplicate entries/indexes</li>
+                  <li>Preserves original file encoding (<code>UTF-8</code> / <code>UTF-16</code>) and verifies saved values</li>
+                  <li>Explicit operator approval required; no service restart</li>
+                  <li>Disabled in browser demo; validation must be rerun afterward</li>
                 </ul>
               </div>
 
@@ -1257,8 +1257,9 @@
                 <li>Requires explicit approval</li>
                 <li>Shows a proposed-change preview</li>
                 <li>Validates Target hostname &amp; non-stale values</li>
-                <li>Preserves UTF-8 encoding &amp; verifies saved values</li>
-                <li>Changes existing approved properties only</li>
+                <li>Blocks writes on duplicate entries or duplicate additional indexes</li>
+                <li>Preserves original encoding (<code>UTF-8</code> / <code>UTF-16</code>) &amp; verifies saved values</li>
+                <li>Changes existing approved properties only (no backup files created)</li>
                 <li>Missing properties are not created</li>
                 <li>Does not restart Mule services</li>
                 <li>Validation must be rerun afterward</li>
@@ -1287,7 +1288,7 @@
                 <li>Runs on the selected server in single-server mode</li>
                 <li>Runs only on the Target in comparison mode</li>
                 <li>May enable the Active Directory PowerShell capability</li>
-                <li>Stops for a manual restart when required</li>
+                <li>Pre-checks AD readiness; stops for a manual restart when required</li>
                 <li>Runs <code>Install-ADServiceAccount</code></li>
                 <li>Runs <code>Test-ADServiceAccount</code></li>
                 <li>Does not modify Mule service Log On As assignments</li>
@@ -1300,6 +1301,17 @@
                 controlled validation. The suffix alone is not presented as proof of account type.
               </p>
             </article>
+          </div>
+
+          <!-- Execution Prerequisites -->
+          <div class="prereq-box reveal" aria-label="Execution prerequisites and access requirements">
+            <p class="prereq-box__title">Execution Prerequisites &amp; Access Requirements</p>
+            <ul class="prereq-box__grid">
+              <li><strong>PowerShell Runtime:</strong> Windows PowerShell 5.1+ launched with <code>-STA</code> for the WinForms interface</li>
+              <li><strong>Validation Access:</strong> WinRM read access from operator host to Reference and Target servers</li>
+              <li><strong>Optional Controlled Actions:</strong> Target local admin permission (Memory/gMSA) plus AD permission for <code>Install-ADServiceAccount</code></li>
+              <li><strong>CPS Functional Check:</strong> Outbound HTTP access from Target server to port <code>9811</code> when validating CPS properties</li>
+            </ul>
           </div>
 
           <div class="safety-footer-bar reveal" aria-label="Core safety guarantees">

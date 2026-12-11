@@ -358,10 +358,12 @@ const TERMINAL_SECTIONS = [
       '------------------------------------------------------------------------------------',
       'Applications Matched  : 2/2',
       'MRT Version           : Sample 4.x',
+      'Memory Configuration  : 1/2 MRTs Matched',
+      'Memory Differences    : 1',
       'Wrapper Match         : 1/2',
       'Services Running      : 2/2',
       'Operational Findings  : 1',
-      'Decision              : VALIDATION PASSED WITH WARNINGS',
+      'Decision              : VALIDATION REVIEW REQUIRED',
     ],
   },
   {
@@ -433,8 +435,10 @@ const TERMINAL_SECTIONS = [
       '------------------------------------------------------------------------------------',
       '[PASS] No duplicate JMX or RMI ports detected',
       '',
-      'CPS FUNCTIONAL VALIDATION',
+      'CPS API FUNCTIONAL VALIDATION',
       '------------------------------------------------------------------------------------',
+      'Execution Server       : target-server',
+      'Endpoint Pattern       : http://target-server:9811/cps/api/v1/application/ji/properties',
       'APP-A                  Non-empty sample properties response               [PASS]',
       'APP-B                  Non-empty sample properties response               [PASS]',
     ],
@@ -447,7 +451,7 @@ const TERMINAL_SECTIONS = [
       'Application   Property             Reference       Target          Status',
       '------------------------------------------------------------------------------------',
       'APP-A         InitMemory           1024            1024            [PASS]',
-      'APP-A         MaxMemory            4096            2048            [WARNING]',
+      'APP-A         MaxMemory            4096            2048            [FAIL]',
       'APP-A         MetaspaceSize        256m            256m            [PASS]',
       'APP-A         MaxMetaspaceSize     512m            512m            [PASS]',
       'APP-A         JmxPort              11992           11992           [PASS]',
@@ -504,15 +508,24 @@ const TERMINAL_SECTIONS = [
       '',
       '9. FINDINGS & RECOMMENDED ACTIONS',
       '------------------------------------------------------------------------------------',
-      '[WARNING] APP-B Temp folder is missing on Target.',
-      '[WARNING] APP-A MaxMemory differs.',
-      '[INFO] Review the sample BindException in operational context.',
+      '',
+      'AUTOMATICALLY UPDATABLE',
+      '----------------------------------------',
+      '[FAIL] APP-A / MaxMemory: Reference=\'4096\' Target=\'2048\' | Required=\'Set value to 4096\'',
+      '',
+      'ENVIRONMENT BUILD REQUIRED',
+      '----------------------------------------',
+      '[WARNING] APP-B / Temp Folder: Reference=\'Present\' Target=\'Missing\' | Required=\'Create Matching Temp Folder\'',
+      '',
+      'INFORMATIONAL',
+      '----------------------------------------',
+      '[INFO] 1 operational finding occurrence(s) detected in active log files (BindException)',
       '',
       'Recommended review:',
       '  1. Confirm whether APP-B requires a matching Temp folder.',
       '  2. Review APP-A MaxMemory: Reference=4096, Target=2048.',
       '  3. Review the sample BindException.',
-      '  4. Rerun validation after approved remediation.',
+      '  4. Rerun Read / Validate after approved remediation.',
     ],
   },
   {
@@ -524,14 +537,15 @@ const TERMINAL_SECTIONS = [
       'Services                    : PASS',
       'Folders & Temp              : WARNING',
       'Environment & Java          : PASS',
-      'Wrapper Comparison          : WARNING',
+      'Wrapper Comparison          : FAIL',
+      'CPS API                     : PASS',
       'Operational Findings        : INFO',
       '',
       'Decision',
       '--------',
-      'VALIDATION PASSED WITH WARNINGS',
+      'VALIDATION REVIEW REQUIRED',
       '',
-      'FINAL RESULT : VALIDATION PASSED WITH WARNINGS',
+      'FINAL RESULT : VALIDATION REVIEW REQUIRED',
       '====================================================================================',
       'This sample result is not production cutover approval.',
       '====================================================================================',
@@ -545,8 +559,9 @@ const COPY_SUMMARY_TEXT = [
   'Reference: ref-server',
   'Target: target-server',
   'Applications Matched: 2/2',
-  'Decision: VALIDATION PASSED WITH WARNINGS',
-  'Warnings: APP-B Temp folder; APP-A MaxMemory',
+  'Memory Configuration: 1/2 MRTs Matched (1 Difference)',
+  'Decision: VALIDATION REVIEW REQUIRED',
+  'Findings: APP-A MaxMemory [FAIL]; APP-B Temp folder [WARNING]',
   'Operational Findings: 1 sample BindException',
   'Notice: Illustrative demo only. No environment was validated.',
 ].join('\n');
@@ -562,7 +577,7 @@ const HEADING_LINES = new Set([
   '4. ENVIRONMENT VALIDATION',
   'ACTIVE MQ',
   'PORT COLLISION ANALYSIS',
-  'CPS FUNCTIONAL VALIDATION',
+  'CPS API FUNCTIONAL VALIDATION',
   '5. WRAPPER CONFIGURATION',
   '6. LOG ACTIVITY SUMMARY',
   'LOG FRESHNESS VALIDATION',
@@ -571,7 +586,7 @@ const HEADING_LINES = new Set([
   '8. ENVIRONMENT DIFFERENCES',
   '9. FINDINGS & RECOMMENDED ACTIONS',
   '10. FINAL VALIDATION RESULT',
-  'FINAL RESULT : VALIDATION PASSED WITH WARNINGS',
+  'FINAL RESULT : VALIDATION REVIEW REQUIRED',
 ]);
 
 function initDemo(prefersReducedMotion) {
@@ -637,8 +652,8 @@ function initDemo(prefersReducedMotion) {
     if (HEADING_LINES.has(line)) {
       return `<div class="v5-term-line v5-term-line--heading">${colorizeTokens(safe)}</div>`;
     }
-    if (line === 'VALIDATION PASSED WITH WARNINGS') {
-      return `<div class="v5-term-line term-tok term-tok--warn">${safe}</div>`;
+    if (line === 'VALIDATION REVIEW REQUIRED') {
+      return `<div class="v5-term-line term-tok term-tok--fail">${safe}</div>`;
     }
     if (line === 'Decision' || line === '--------' || line === 'Recommended review:') {
       return `<div class="v5-term-line v5-term-line--subhead">${safe}</div>`;
@@ -788,9 +803,9 @@ function initDemo(prefersReducedMotion) {
 
     return `
       <div class="html-dash">
-        <div class="html-dash__hero">
+        <div class="html-dash__hero html-dash__hero--review">
           <div class="html-dash__meta">MIGRATION VALIDATOR VERSION 5 &middot; SANITIZED HTML DASHBOARD PREVIEW &middot; EVIDENCE ID: DEMO-20261210-001</div>
-          <div class="html-dash__verdict">VALIDATION PASSED WITH WARNINGS</div>
+          <div class="html-dash__verdict">VALIDATION REVIEW REQUIRED</div>
           <div class="html-dash__sub">Customer: SAMPLE &middot; Reference: ref-server (Read-Only) &middot; Target: target-server &middot; Changes: 0 Files / 0 Services Modified</div>
         </div>
 
@@ -802,11 +817,11 @@ function initDemo(prefersReducedMotion) {
         <div data-html-panel="dashboard">
           <div class="demo-kpis">
             <div class="demo-kpi"><span class="demo-kpi__label">APPLICATIONS MATCHED</span><span class="demo-kpi__val demo-kpi__val--pass">2 / 2</span></div>
+            <div class="demo-kpi"><span class="demo-kpi__label">MEMORY MATCH</span><span class="demo-kpi__val demo-kpi__val--warn">1 / 2 MRTs</span></div>
+            <div class="demo-kpi"><span class="demo-kpi__label">WRAPPER MATCH</span><span class="demo-kpi__val demo-kpi__val--fail">1 / 2 MATCH</span></div>
             <div class="demo-kpi"><span class="demo-kpi__label">SERVICES RUNNING</span><span class="demo-kpi__val demo-kpi__val--pass">2 / 2</span></div>
             <div class="demo-kpi"><span class="demo-kpi__label">FOLDERS &amp; TEMP</span><span class="demo-kpi__val demo-kpi__val--warn">1 WARNING</span></div>
-            <div class="demo-kpi"><span class="demo-kpi__label">WRAPPER CONFIG</span><span class="demo-kpi__val demo-kpi__val--warn">1 / 2 MATCH</span></div>
-            <div class="demo-kpi"><span class="demo-kpi__label">OPERATIONAL FINDINGS</span><span class="demo-kpi__val demo-kpi__val--info">1 INFO</span></div>
-            <div class="demo-kpi"><span class="demo-kpi__label">CHANGES APPLIED</span><span class="demo-kpi__val demo-kpi__val--pass">0 Files / 0 Svcs</span></div>
+            <div class="demo-kpi"><span class="demo-kpi__label">CPS API STATUS</span><span class="demo-kpi__val demo-kpi__val--pass">PASS (2/2)</span></div>
           </div>
 
           <h4 class="html-dash__section-title">Services &amp; Applications Matched (2/2)</h4>
@@ -840,7 +855,7 @@ function initDemo(prefersReducedMotion) {
               <thead><tr><th>Application</th><th>Property</th><th>Reference</th><th>Target</th><th>Status</th></tr></thead>
               <tbody>
                 <tr><td>APP-A</td><td><code>InitMemory</code></td><td><code>1024</code></td><td><code>1024</code></td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
-                <tr><td><strong>APP-A</strong></td><td><code>MaxMemory</code></td><td><code>4096</code></td><td><code>2048</code></td><td><span class="demo-status-tag demo-status-tag--warn">WARNING</span></td></tr>
+                <tr><td><strong>APP-A</strong></td><td><code>MaxMemory</code></td><td><code>4096</code></td><td><code>2048</code></td><td><span class="demo-status-tag demo-status-tag--fail">FAIL</span></td></tr>
                 <tr><td>APP-A</td><td><code>MetaspaceSize / MaxMetaspaceSize</code></td><td><code>256m / 512m</code></td><td><code>256m / 512m</code></td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
                 <tr><td>APP-A</td><td><code>JmxPort / RmiPort</code></td><td><code>11992 / 11993</code></td><td><code>11992 / 11993</code></td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
                 <tr><td>APP-B</td><td><code>Selected properties</code></td><td><code>Matched</code></td><td><code>Matched</code></td><td><span class="demo-status-tag demo-status-tag--pass">PASS</span></td></tr>
@@ -851,16 +866,20 @@ function initDemo(prefersReducedMotion) {
           <h4 class="html-dash__section-title">Operational Findings, Differences &amp; Recommended Actions</h4>
           <div class="demo-finding-list">
             <div class="demo-finding-item">
-              <div class="demo-finding-item__head"><span class="demo-status-tag demo-status-tag--info">INFO</span><span>Operational Finding &middot; BindException</span></div>
-              <p class="demo-finding-item__detail">Active Log: 1 &middot; Older Log: 0 (review the sample BindException in operational context).</p>
+              <div class="demo-finding-item__head"><span class="demo-status-tag demo-status-tag--fail">FAIL</span><span>Automatically Updatable &middot; APP-A / MaxMemory</span></div>
+              <p class="demo-finding-item__detail">Reference='4096' Target='2048' &middot; Required='Set value to 4096' (explicit approval required; disabled in demo).</p>
             </div>
             <div class="demo-finding-item">
               <div class="demo-finding-item__head"><span class="demo-status-tag demo-status-tag--warn">WARNING</span><span>Environment Difference &middot; APP-B Temp Folder</span></div>
               <p class="demo-finding-item__detail">Only On Reference / Required On Target: Temp: APP-B. Only On Target: None.</p>
             </div>
             <div class="demo-finding-item">
-              <div class="demo-finding-item__head"><span class="demo-status-tag demo-status-tag--warn">ACTION</span><span>Recommended Review</span></div>
-              <p class="demo-finding-item__detail">1. Confirm APP-B Temp folder &middot; 2. Review APP-A MaxMemory (4096 vs 2048) &middot; 3. Review sample BindException &middot; 4. Rerun validation after approved remediation.</p>
+              <div class="demo-finding-item__head"><span class="demo-status-tag demo-status-tag--info">INFO</span><span>Operational Finding &middot; BindException</span></div>
+              <p class="demo-finding-item__detail">Active Log: 1 &middot; Older Log: 0 (review the sample BindException in operational context).</p>
+            </div>
+            <div class="demo-finding-item">
+              <div class="demo-finding-item__head"><span class="demo-status-tag demo-status-tag--fail">REVIEW</span><span>Recommended Review</span></div>
+              <p class="demo-finding-item__detail">1. Confirm APP-B Temp folder &middot; 2. Review APP-A MaxMemory (4096 vs 2048) &middot; 3. Review sample BindException &middot; 4. Rerun Read / Validate after approved remediation.</p>
             </div>
           </div>
         </div>
