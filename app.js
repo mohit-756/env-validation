@@ -1205,17 +1205,35 @@ function initDemo(prefersReducedMotion) {
 
       const modalTabs = Array.from(modalBody.querySelectorAll('[data-html-tab]'));
       const modalPanels = Array.from(modalBody.querySelectorAll('[data-html-panel]'));
-      modalTabs.forEach((tab) => {
+      const setModalTab = (target) => {
+        modalTabs.forEach((t) => {
+          const active = t.getAttribute('data-html-tab') === target;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        modalPanels.forEach((p) => {
+          p.hidden = p.getAttribute('data-html-panel') !== target;
+        });
+      };
+
+      setModalTab('dashboard');
+      modalTabs.forEach((tab, index) => {
         tab.addEventListener('click', () => {
           const target = tab.getAttribute('data-html-tab');
-          modalTabs.forEach((t) => {
-            const active = t.getAttribute('data-html-tab') === target;
-            t.classList.toggle('is-active', active);
-            t.setAttribute('aria-selected', active ? 'true' : 'false');
-          });
-          modalPanels.forEach((p) => {
-            p.hidden = p.getAttribute('data-html-panel') !== target;
-          });
+          if (target) setModalTab(target);
+        });
+        tab.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault();
+            const delta = event.key === 'ArrowRight' ? 1 : -1;
+            const nextTab = modalTabs[(index + delta + modalTabs.length) % modalTabs.length];
+            const target = nextTab.getAttribute('data-html-tab');
+            if (target) {
+              setModalTab(target);
+              nextTab.focus();
+            }
+          }
         });
       });
     }

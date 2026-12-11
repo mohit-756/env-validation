@@ -114,22 +114,21 @@
       <section id="overview" class="section-hero" data-section="overview">
         <div class="container">
           <div class="hero-editorial">
-            <p class="hero-eyebrow">Prototype / Draft for Technical Review &middot; P2P Technical Utility</p>
+            <p class="hero-eyebrow">Submitted for Technical Review &middot; P2P Technical Utility</p>
             <h1 class="hero-title">Migration Validator</h1>
             <p class="hero-statement">
               One guided view of environment inventory, migration differences, and validation evidence.
             </p>
             <p class="hero-description">
-              Read-only validation by default, with separately authorized target-side actions.
-              This tool supports validation and evidence collection. It does not approve production cutover or replace engineering review.
+              A PowerShell-based Windows utility supporting Single-Server assessment, Reference-to-Target comparison and reusable validation evidence for P2P migrations and related Mule environment activities.
             </p>
 
             <div class="hero-status-line" aria-label="Project status">
               <span class="hero-status-item hero-status-item--primary">Current Working Version 5</span>
               <span class="meta-sep" aria-hidden="true">&middot;</span>
-              <span class="hero-status-item hero-status-item--emerald">Read-Only Validation by Default</span>
+              <span class="hero-status-item hero-status-item--emerald">Read-Only by Default</span>
               <span class="meta-sep" aria-hidden="true">&middot;</span>
-              <span class="hero-status-item">Prototype / Draft for Technical Review</span>
+              <span class="hero-status-item">Submitted for Technical Review</span>
             </div>
 
             <div class="hero-actions">
@@ -139,7 +138,7 @@
             </div>
           </div>
 
-          <!-- Abstract Technical Composition: Environment signals becoming clear -->
+          <!-- Abstract Technical Composition: Reference-to-Target Validation Overview -->
           <figure class="hero-visual" aria-label="Architectural diagram showing Reference and Target environments connected through six validation layers resolving into structured PASS, INFO, WARNING, and FAIL findings">
             <div class="hero-visual__frame">
               <svg
@@ -150,7 +149,7 @@
                 role="img"
                 aria-labelledby="hero-diagram-title hero-diagram-desc"
               >
-                <title id="hero-diagram-title">Environment signals becoming clear</title>
+                <title id="hero-diagram-title">Reference-to-Target Validation Overview</title>
                 <desc id="hero-diagram-desc">
                   Abstract technical diagram showing the Read-Only Reference environment on the left and the
                   Target environment on the right sending signals through six validation layers (Runtimes,
@@ -184,7 +183,7 @@
 
                 <!-- Top Caption Bar -->
                 <text x="36" y="34" fill="#94A3B8" font-family="'IBM Plex Mono', monospace" font-size="11" letter-spacing="0.06em">
-                  ENVIRONMENT SIGNALS BECOMING CLEAR
+                  REFERENCE-TO-TARGET VALIDATION OVERVIEW
                 </text>
                 <text x="1084" y="34" text-anchor="end" fill="#64748B" font-family="'IBM Plex Mono', monospace" font-size="11">
                   VERSION 5 · ARCHITECTURE OVERVIEW
@@ -362,7 +361,7 @@
                 <g transform="translate(834, 364)">
                   <rect x="0" y="0" width="250" height="68" rx="8" fill="#131F31" stroke="rgba(248,113,113,0.3)" />
                   <text x="18" y="27" fill="#F87171" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="500">FAIL</text>
-                  <text x="18" y="48" fill="#CBD5E1" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5">Critical gaps requiring attention</text>
+                  <text x="18" y="48" fill="#CBD5E1" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5">Required technical conditions not satisfied</text>
                 </g>
               </svg>
             </div>
@@ -418,12 +417,10 @@
               </div>
 
               <ul class="editorial-list editorial-list--muted">
-                <li>Services checked separately</li>
-                <li>Folder structures reviewed manually</li>
+                <li>Services, folders and configuration checked separately</li>
                 <li><code>wrapper.conf</code> compared property by property</li>
-                <li>Ports and logs checked using separate commands</li>
-                <li>Findings assembled in different formats</li>
-                <li>Independent server assessment difficult without a Reference baseline</li>
+                <li>Ports and logs reviewed using separate commands</li>
+                <li>Evidence prepared in different formats</li>
               </ul>
             </article>
 
@@ -459,19 +456,15 @@
 
               <ul class="editorial-list editorial-list--primary">
                 <li>One guided validation flow</li>
-                <li>Consistent technical scope</li>
-                <li>Single-server inventory and intrinsic checks</li>
-                <li>Exact Reference-to-Target differences</li>
-                <li>PASS, INFO, WARNING, and FAIL classification</li>
-                <li>Recommended actions</li>
-                <li>Reusable technical evidence</li>
+                <li>Single-Server and Reference-to-Target modes</li>
+                <li>Exact differences with PASS, INFO, WARNING and FAIL classification</li>
+                <li>Reusable Terminal, TXT, HTML and summary evidence</li>
               </ul>
             </article>
           </div>
 
           <p class="section-qualification reveal">
-            The tool reduces reliance on separate checks and screenshots. It does not eliminate engineering
-            judgment or customer-specific validation.
+            The tool reduces repetitive inspection but does not replace engineering judgment or customer-specific validation.
           </p>
         </div>
       </section>
@@ -483,8 +476,7 @@
             <p class="section-kicker">Iterative Progression</p>
             <h2 class="section-title">Built iteratively from Version 1 to Version 5</h2>
             <p class="section-lead">
-              The utility evolved from an initial comparison proof-of-concept into a broader, structured
-              validation workflow designed around real operational boundaries.
+              The utility evolved from an initial comparison script into Current Working Version 5, expanding across Single-Server and Reference-to-Target validation workflows.
             </p>
           </div>
 
@@ -496,13 +488,12 @@
                 <span class="evolution-role">Initial Demonstration</span>
               </div>
               <p class="evolution-summary">
-                Focused on demonstrating core automated comparison between an existing Reference server and
-                a new Target server with read-only recommendations.
+                Focused on demonstrating core automated comparison between Reference and Target servers with read-only recommendations.
               </p>
               <ul class="editorial-list editorial-list--muted">
                 <li>Reference-to-Target comparison</li>
-                <li>Basic automatic application matching</li>
-                <li>Core service, folder, Java, ActiveMQ, wrapper, and log checks</li>
+                <li>Basic automatic MRT matching</li>
+                <li>Core service, folder, Java, ActiveMQ, wrapper.conf and log checks</li>
                 <li>Basic reporting</li>
                 <li>Read-only recommendations</li>
               </ul>
@@ -526,28 +517,21 @@
                 <span class="evolution-role evolution-role--current">Current Working Implementation</span>
               </div>
               <p class="evolution-summary">
-                Expands scope across single-server and two-server workflows, adds stricter pairing and
-                functional checks, structures four evidence formats, and separates read-only inspection
-                from explicitly approved controlled actions.
+                Adds Single-Server assessment, strict automatic and manual MRT pairing, expanded operational checks, four evidence formats, and separately approved Target actions.
               </p>
               <ul class="editorial-list editorial-list--primary editorial-list--two-col">
-                <li>Single-server and Reference-to-Target modes</li>
-                <li>Strict automatic MRT matching</li>
-                <li>Manual MRT pairing fallback</li>
-                <li>Expanded configuration and operational checks</li>
-                <li>Functional CPS validation</li>
-                <li>Dynamic potential gMSA discovery</li>
-                <li>Restricted memory update</li>
-                <li>Staged gMSA configuration</li>
-                <li>Terminal, TXT, HTML, and summary evidence</li>
+                <li>Single-Server and Reference-to-Target modes</li>
+                <li>Strict automatic matching with manual MRT pairing</li>
+                <li>Expanded service, folder, wrapper.conf, JMX/RMI, CPS, ActiveMQ, resource and operational checks</li>
+                <li>Terminal, TXT, interactive HTML and Copy Summary evidence</li>
+                <li>Restricted memory update and staged gMSA configuration</li>
                 <li>Read-only by default with separately approved actions</li>
               </ul>
             </article>
           </div>
 
           <p class="section-qualification reveal">
-            Version 1 represents the initial demonstration at a high level. Version 5 is the current working
-            implementation submitted for review.
+            Version 1 represents the initial demonstration at a high level. Version 5 is the current working implementation submitted for review.
           </p>
         </div>
       </section>
@@ -586,31 +570,25 @@
               </div>
 
               <div class="mode-panel__body">
-                <p class="mode-kicker">Mode 01 · Standalone Assessment</p>
+                <p class="mode-kicker">Mode 01 · Single-Server</p>
                 <h3 class="mode-title">Single-Server Validation</h3>
                 <p class="mode-description">
-                  Assesses one selected environment when an independent inventory and intrinsic health review
-                  is needed or when a Reference baseline is unavailable. Inventoried configuration values are
-                  captured for review without declaring them correct in the absence of a Reference baseline.
+                  Collects inventory and performs intrinsic checks for one selected environment when a Reference baseline is unavailable.
                 </p>
-
                 <ul class="editorial-list editorial-list--two-col-tight">
-                  <li>MRT and runtime inventory</li>
-                  <li>Services and account assignments</li>
-                  <li>Folder and Temp structure</li>
+                  <li>MRTs and Mule services</li>
+                  <li>Service state and account assignment</li>
+                  <li>Folders and Temp structure</li>
                   <li>Java and server resources</li>
                   <li><code>wrapper.conf</code> inventory</li>
-                  <li>JMX listener checks</li>
-                  <li>Duplicate JMX/RMI port checks</li>
-                  <li>CPS functional check</li>
-                  <li>ActiveMQ checks</li>
-                  <li>Logs and operational observations</li>
+                  <li>JMX/RMI, CPS and ActiveMQ</li>
+                  <li>Logs and operational findings</li>
                 </ul>
               </div>
 
               <div class="mode-panel__boundary">
                 <span class="boundary-label">Mode Boundary</span>
-                <p>Single-server mode does not establish Reference-to-Target parity.</p>
+                <p>Single-Server mode does not establish Reference-to-Target parity.</p>
               </div>
             </article>
 
@@ -643,20 +621,16 @@
                 <p class="mode-kicker mode-kicker--emerald">Mode 02 · Baseline Comparison</p>
                 <h3 class="mode-title">Reference-to-Target Comparison</h3>
                 <p class="mode-description">
-                  Collects equivalent information from the existing Reference environment and the new Target
-                  environment, pairs matching MRTs, and presents exact differences with recommended Target values.
+                  Collects equivalent information from Reference and Target, pairs MRTs and reports exact differences with recommended Target values.
                 </p>
-
                 <ul class="editorial-list editorial-list--two-col-tight">
-                  <li>Automatic MRT matching</li>
-                  <li>Manual pairing when names differ</li>
-                  <li>Windows service comparison</li>
-                  <li>Service-account differences</li>
+                  <li>Automatic and manual MRT pairing</li>
+                  <li>Service and account comparison</li>
                   <li>Folder and Temp differences</li>
                   <li>Property-level <code>wrapper.conf</code> comparison</li>
+                  <li>JMX/RMI and connectivity checks</li>
                   <li>Missing and additional components</li>
-                  <li>Exact recommended Target values</li>
-                  <li>Restricted memory action when eligible</li>
+                  <li>Recommended Target values</li>
                 </ul>
               </div>
 
@@ -666,11 +640,6 @@
               </div>
             </article>
           </div>
-
-          <p class="section-qualification reveal">
-            Manual MRT pairing confirms only the relationship between runtimes. All normal validation checks
-            continue after pairing.
-          </p>
         </div>
       </section>
 
@@ -680,7 +649,7 @@
           <div class="section-header reveal">
             <span class="demo-badge">SANITIZED BROWSER SIMULATION</span>
             <p class="demo-notice" role="note">
-              &ldquo;This browser demo reproduces the visual workflow of the local Migration Validator using fixed sanitized sample data. It does not execute PowerShell, contact servers, validate an environment or modify configuration.&rdquo;
+              Fixed sanitized sample data only. This browser simulation does not execute PowerShell, contact servers, validate an environment or modify configuration.
             </p>
             <h2 class="section-title">See the Version 5 workflow in action</h2>
             <p class="section-lead">
@@ -824,7 +793,7 @@
                   Read / Validate
                 </button>
 
-                <div class="demo-disabled-wrap">
+                <div class="demo-disabled-wrap" tabindex="0">
                   <button
                     type="button"
                     class="demo-win-btn demo-win-btn--amber-disabled"
@@ -834,20 +803,22 @@
                     Apply Memory Updates <span class="demo-only-tag">DEMO ONLY</span>
                   </button>
                   <div class="demo-tooltip" role="tooltip" id="demo-tip-memory">
-                    <strong>Controlled Target Action (Disabled in Demo)</strong>
+                    <strong>Controlled Target Action &mdash; Disabled in Demo</strong>
                     <ul>
                       <li>Requires a completed two-server comparison</li>
-                      <li>Limited to InitMemory, MaxMemory, MetaspaceSize and MaxMetaspaceSize</li>
-                      <li>Existing properties only; missing lines are not created</li>
-                      <li>Validates Target hostname, non-stale values, and duplicate indexes</li>
-                      <li>Preserves file encoding &amp; verifies saved values post-write</li>
-                      <li>Explicit approval required; no service restart</li>
-                      <li>Website cannot apply changes; rerun validation afterward</li>
+                      <li>Target server only</li>
+                      <li>Four approved memory properties only</li>
+                      <li>Existing property lines only</li>
+                      <li>Explicit approval required</li>
+                      <li>Timestamped wrapper.conf backup</li>
+                      <li>No automatic service restart</li>
+                      <li>Validation must be rerun</li>
+                      <li>The website cannot apply changes</li>
                     </ul>
                   </div>
                 </div>
 
-                <div class="demo-disabled-wrap">
+                <div class="demo-disabled-wrap" tabindex="0">
                   <button
                     type="button"
                     class="demo-win-btn demo-win-btn--purple-disabled"
@@ -857,14 +828,13 @@
                     Configure gMSA <span class="demo-only-tag">DEMO ONLY</span>
                   </button>
                   <div class="demo-tooltip" role="tooltip" id="demo-tip-gmsa">
-                    <strong>Staged gMSA Action (Disabled in Demo)</strong>
+                    <strong>Staged gMSA Action &mdash; Disabled in Demo</strong>
                     <ul>
-                      <li>Uses a dynamically discovered potential gMSA identity</li>
-                      <li>Requires explicit approval</li>
-                      <li>Selected server in single-server mode</li>
-                      <li>Target only in comparison mode</li>
-                      <li>Manual restart where required</li>
-                      <li>Install-ADServiceAccount &amp; Test-ADServiceAccount</li>
+                      <li>Uses dynamically discovered potential gMSA identity information</li>
+                      <li>Requires explicit operator approval</li>
+                      <li>Selected server in Single-Server mode; Target only in comparison mode</li>
+                      <li>May enable Active Directory PowerShell; stops for manual restart when required</li>
+                      <li>Runs Install-ADServiceAccount &amp; Test-ADServiceAccount</li>
                       <li>No Log On As modification; no automatic service restart or reboot</li>
                     </ul>
                   </div>
@@ -898,54 +868,9 @@
             </div>
           </div>
 
-          <!-- Controlled Actions Separation Summary Cards -->
-          <div class="demo-controlled reveal">
-            <div class="demo-controlled__header">
-              <h3 class="demo-controlled__title">Controlled Actions Explained (Disabled in Browser Demo)</h3>
-              <p class="demo-controlled__lead">
-                Read / Validate never modifies configuration, and the Reference environment remains strictly read-only. Target-side actions stay disabled in this browser simulation.
-              </p>
-            </div>
-            <div class="demo-controlled__grid">
-              <div class="demo-controlled__card demo-controlled__card--amber">
-                <div class="demo-controlled__card-top">
-                  <div>
-                    <span class="demo-controlled__name">Apply Memory Updates</span>
-                    <span class="demo-controlled__scope">Controlled Target-side write action</span>
-                  </div>
-                  <span class="demo-only-badge">DEMO ONLY</span>
-                </div>
-                <ul class="demo-controlled__list">
-                  <li>Requires a completed two-server comparison with eligible differences</li>
-                  <li>Limited to <code>InitMemory</code>, <code>MaxMemory</code>, <code>MetaspaceSize</code> and <code>MaxMetaspaceSize</code></li>
-                  <li>Existing properties only (missing properties are never added)</li>
-                  <li>Validates Target hostname, non-stale values, and duplicate entries/indexes</li>
-                  <li>Preserves original file encoding (<code>UTF-8</code> / <code>UTF-16</code>) and verifies saved values</li>
-                  <li>Explicit operator approval required; no service restart</li>
-                  <li>Disabled in browser demo; validation must be rerun afterward</li>
-                </ul>
-              </div>
-
-              <div class="demo-controlled__card demo-controlled__card--purple">
-                <div class="demo-controlled__card-top">
-                  <div>
-                    <span class="demo-controlled__name">Configure gMSA</span>
-                    <span class="demo-controlled__scope">Staged identity helper action</span>
-                  </div>
-                  <span class="demo-only-badge">DEMO ONLY</span>
-                </div>
-                <ul class="demo-controlled__list">
-                  <li>Uses a dynamically discovered potential gMSA identity</li>
-                  <li>Requires explicit approval</li>
-                  <li>Selected server in single-server mode; Target only in comparison mode</li>
-                  <li>Manual restart where required</li>
-                  <li><code>Install-ADServiceAccount</code> and <code>Test-ADServiceAccount</code></li>
-                  <li>No Log On As modification</li>
-                  <li>No automatic service restart or reboot</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+          <p class="section-qualification reveal">
+            Controlled actions (<code>Apply Memory Updates</code> and <code>Configure gMSA</code>) stay disabled in this browser simulation. See <a href="#safety">Safety &amp; Guardrails</a> below for full rules.
+          </p>
         </div>
 
         <!-- Local Report Preview Modal (HTML Dashboard / Plain TXT) -->
@@ -1075,14 +1000,14 @@
                   <h3 class="layer-card__title">Folders and Environment</h3>
                 </div>
                 <ul class="layer-items">
-                  <li>Java runtime directory</li>
-                  <li>CPS integration directory</li>
-                  <li>Automation &amp; utility folders</li>
-                  <li>Application &amp; software root directories</li>
+                  <li><code>Java8</code></li>
+                  <li><code>JConn_CPS</code></li>
+                  <li><code>Jconn_Automation</code></li>
+                  <li><code>JDA</code></li>
+                  <li><code>_SW</code></li>
                   <li>Temp root</li>
                   <li>Application Temp folders</li>
-                  <li>Temp and installation-drive alignment</li>
-                  <li>Root-folder differences</li>
+                  <li>Temp/install-drive alignment</li>
                 </ul>
               </article>
 
@@ -1116,13 +1041,16 @@
                   <span class="layer-card__index">Layer 05</span>
                   <h3 class="layer-card__title">Connectivity and Middleware</h3>
                 </div>
+                <p class="layer-card__note">
+                  Functional CPS validation using the selected server and current environment mapping (<code>ts</code> &rarr; Test, <code>dv</code> &rarr; Dev, <code>pr</code> &rarr; Prod). The current CPS mapping and endpoint assumptions require confirmation before broader use.
+                </p>
                 <ul class="layer-items">
                   <li>JMX listener state</li>
                   <li>Duplicate JMX/RMI ports</li>
                   <li>CPS functional response</li>
                   <li>ActiveMQ folder and service detection</li>
                   <li>ActiveMQ service state</li>
-                  <li>Configured approved-port availability</li>
+                  <li>Configured ActiveMQ port connection detection</li>
                 </ul>
               </article>
 
@@ -1162,8 +1090,7 @@
             <p class="section-kicker">Validation Flow</p>
             <h2 class="section-title">Technical data becomes a clear validation result</h2>
             <p class="section-lead">
-              Every Version 5 run follows the same deterministic sequence from read-only collection through
-              structured classification and reusable evidence generation.
+              Every Version 5 run follows the same sequence from read-only collection through classification and reusable evidence output.
             </p>
           </div>
 
@@ -1172,7 +1099,7 @@
               <span class="pipeline-step__num">01</span>
               <h3 class="pipeline-step__title">Collect</h3>
               <p class="pipeline-step__text">
-                Read environment information from the selected server or from both Reference and Target.
+                Read environment data from the selected server or from Reference and Target.
               </p>
             </li>
 
@@ -1180,7 +1107,7 @@
               <span class="pipeline-step__num">02</span>
               <h3 class="pipeline-step__title">Normalize</h3>
               <p class="pipeline-step__text">
-                Identify MRTs and normalize expected naming differences.
+                Identify MRTs and account for supported naming differences.
               </p>
             </li>
 
@@ -1188,15 +1115,14 @@
               <span class="pipeline-step__num">03</span>
               <h3 class="pipeline-step__title">Compare</h3>
               <p class="pipeline-step__text">
-                Evaluate services, folders, configuration, ports, resources, and operational information.
-                In single-server mode, present inventory and intrinsic checks without claiming parity.
+                Evaluate services, folders, wrapper.conf, ports, resources and operational findings.
               </p>
             </li>
 
             <li class="pipeline-step">
               <span class="pipeline-step__num">04</span>
               <h3 class="pipeline-step__title">Classify</h3>
-              <p class="pipeline-step__text">Assign an explicit severity to each finding:</p>
+              <p class="pipeline-step__text">Assign PASS, INFO, WARNING or FAIL.</p>
               <div class="classification-legend" aria-label="Result classifications">
                 <span class="class-tag class-tag--pass">PASS</span>
                 <span class="class-tag class-tag--info">INFO</span>
@@ -1209,19 +1135,16 @@
               <span class="pipeline-step__num">05</span>
               <h3 class="pipeline-step__title">Recommend</h3>
               <p class="pipeline-step__text">
-                Show exact differences, missing items, and required Target values.
+                Show differences, missing components and required Target values.
               </p>
             </li>
 
             <li class="pipeline-step">
               <span class="pipeline-step__num">06</span>
               <h3 class="pipeline-step__title">Export Evidence</h3>
-              <ul class="pipeline-evidence-list">
-                <li>Terminal Report</li>
-                <li>TXT Export</li>
-                <li>Interactive HTML Dashboard</li>
-                <li>Copy Summary</li>
-              </ul>
+              <p class="pipeline-step__text">
+                Produce Terminal, TXT, HTML and Copy Summary outputs.
+              </p>
             </li>
           </ol>
 
@@ -1273,18 +1196,20 @@
                 <h3 class="safety-panel__title">Restricted Memory Update</h3>
               </div>
               <ul class="safety-list">
-                <li>Available only after a valid two-server comparison</li>
-                <li>Target server only</li>
+                <li>Available only after a completed two-server comparison</li>
+                <li>Runs on the Target server only</li>
                 <li>Requires an eligible Reference-to-Target difference</li>
-                <li>Requires explicit approval</li>
-                <li>Shows a proposed-change preview</li>
-                <li>Validates Target hostname &amp; non-stale values</li>
-                <li>Blocks writes on duplicate entries or duplicate additional indexes</li>
-                <li>Preserves original encoding (<code>UTF-8</code> / <code>UTF-16</code>) &amp; verifies saved values</li>
-                <li>Changes existing approved properties only (no backup files created)</li>
+                <li>Limited to four approved memory properties</li>
+                <li>Updates existing property lines only</li>
                 <li>Missing properties are not created</li>
+                <li>Shows a proposed-change preview</li>
+                <li>Requires explicit operator approval</li>
+                <li>Blocks execution if the Target server entry changed after validation</li>
+                <li>Creates a timestamped backup for each affected <code>wrapper.conf</code></li>
+                <li>Reports updated, skipped and failed items</li>
                 <li>Does not restart Mule services</li>
-                <li>Validation must be rerun afterward</li>
+                <li>Invalidates collected action data after the write attempt</li>
+                <li>Requires Read / Validate to be rerun afterward</li>
               </ul>
 
               <div class="allowlist-box">
@@ -1306,21 +1231,19 @@
               </div>
               <ul class="safety-list">
                 <li>Uses dynamically discovered potential gMSA identity information</li>
-                <li>Requires explicit approval</li>
-                <li>Runs on the selected server in single-server mode</li>
+                <li>Requires explicit operator approval</li>
+                <li>Runs on the selected server in Single-Server mode</li>
                 <li>Runs only on the Target in comparison mode</li>
                 <li>May enable the Active Directory PowerShell capability</li>
-                <li>Pre-checks AD readiness; stops for a manual restart when required</li>
+                <li>Stops for a manual restart when required</li>
                 <li>Runs <code>Install-ADServiceAccount</code></li>
                 <li>Runs <code>Test-ADServiceAccount</code></li>
-                <li>Does not modify Mule service Log On As assignments</li>
-                <li>Does not restart Mule services automatically</li>
-                <li>Does not reboot the server automatically</li>
+                <li>Does not change Mule service Log On As assignments</li>
+                <li>Does not restart services or reboot the server automatically</li>
               </ul>
 
               <p class="safety-note">
-                A service account ending in <code>$</code> is treated as a potential gMSA identity for
-                controlled validation. The suffix alone is not presented as proof of account type.
+                A service account ending in <code>$</code> is treated as a potential gMSA identity. The suffix alone does not prove the account type.
               </p>
             </article>
           </div>
@@ -1329,10 +1252,11 @@
           <div class="prereq-box reveal" aria-label="Execution prerequisites and access requirements">
             <p class="prereq-box__title">Execution Prerequisites &amp; Access Requirements</p>
             <ul class="prereq-box__grid">
-              <li><strong>PowerShell Runtime:</strong> Windows PowerShell 5.1+ launched with <code>-STA</code> for the WinForms interface</li>
-              <li><strong>Validation Access:</strong> WinRM read access from operator host to Reference and Target servers</li>
-              <li><strong>Optional Controlled Actions:</strong> Target local admin permission (Memory/gMSA) plus AD permission for <code>Install-ADServiceAccount</code></li>
-              <li><strong>CPS Functional Check:</strong> Outbound HTTP access from Target server to port <code>9811</code> when validating CPS properties</li>
+              <li>Windows PowerShell 5.1 in STA mode for the WinForms interface</li>
+              <li>WinRM access to the selected servers</li>
+              <li>Appropriate Target permissions for controlled actions</li>
+              <li>Required Active Directory permissions for gMSA installation and testing</li>
+              <li>Required network access for CPS functional validation</li>
             </ul>
           </div>
 
@@ -1368,32 +1292,8 @@
                 <span class="evidence-index">Artifact 01</span>
                 <h3 class="evidence-title">Terminal Report</h3>
                 <p class="evidence-desc">
-                  Detailed engineering output structured for immediate operator review during validation.
+                  Detailed engineering output covering scope, inventory, findings, differences, recommendations and final result.
                 </p>
-                <ul class="editorial-list editorial-list--two-col-tight">
-                  <li>Scope</li>
-                  <li>Inventory</li>
-                  <li>Findings</li>
-                  <li>Differences</li>
-                  <li>Recommended actions</li>
-                  <li>Final result</li>
-                </ul>
-              </div>
-              <div class="evidence-preview evidence-preview--terminal" aria-label="Illustrative sanitized Terminal Report preview">
-                <div class="preview-header preview-header--dark">
-                  <span>Migration Validator Version 5 · Terminal Output</span>
-                  <span>SAMPLE</span>
-                </div>
-                <pre class="preview-code">Scope       : Reference-to-Target (Read-Only)
-Reference   : ref-server
-Target      : target-server
-Applications: APP-A, APP-B
-
-[PASS] Services &amp; Runtimes  : APP-A, APP-B paired and running
-[INFO] Operational Health   : OS, Java, disk, and log checks recorded
-[WARN] wrapper.conf (APP-A) : MaxMemory differs (Ref 4096 vs Target 2048)
-[INFO] Recommendation       : Review Target MaxMemory value 4096
-Result      : Completed with 1 warning · Engineering review required</pre>
               </div>
             </article>
 
@@ -1403,32 +1303,8 @@ Result      : Completed with 1 warning · Engineering review required</pre>
                 <span class="evidence-index">Artifact 02</span>
                 <h3 class="evidence-title">TXT Export</h3>
                 <p class="evidence-desc">
-                  Portable plain-text engineering evidence suited for archiving alongside migration records.
+                  Portable engineering evidence for work items, change records, technical review and handover.
                 </p>
-                <ul class="editorial-list editorial-list--two-col-tight">
-                  <li>Work items</li>
-                  <li>Change records</li>
-                  <li>Technical review</li>
-                  <li>Migration handover</li>
-                  <li>Support discussions</li>
-                </ul>
-              </div>
-              <div class="evidence-preview evidence-preview--document" aria-label="Illustrative sanitized TXT Export preview">
-                <div class="preview-header">
-                  <span>SAMPLE_validation_summary.txt</span>
-                  <span>Plain Text</span>
-                </div>
-                <pre class="preview-code preview-code--light">MIGRATION VALIDATOR VERSION 5 — TECHNICAL EVIDENCE
-Customer  : SAMPLE
-Mode      : Reference-to-Target Comparison (Read-Only)
-Servers   : ref-server -> target-server
-MRTs      : APP-A, APP-B
-
-FINDINGS SUMMARY
-  PASS    : Runtime roots, service states, JMX listeners
-  INFO    : Inventory &amp; ActiveMQ service state captured
-  WARNING : APP-A MaxMemory target value differs from baseline
-  FAIL    : None observed in scoped checks</pre>
               </div>
             </article>
 
@@ -1438,60 +1314,8 @@ FINDINGS SUMMARY
                 <span class="evidence-index">Artifact 03</span>
                 <h3 class="evidence-title">Interactive HTML Dashboard</h3>
                 <p class="evidence-desc">
-                  Self-contained visual report presenting scoped results, configuration differences, and
-                  recommended actions in one browser-readable file.
+                  Visual report covering overall result, services, wrapper.conf, logs, differences and remediation.
                 </p>
-                <ul class="editorial-list editorial-list--two-col-tight">
-                  <li>Overall result</li>
-                  <li>Validation scope</li>
-                  <li>Service status</li>
-                  <li><code>wrapper.conf</code> findings</li>
-                  <li>Operational observations</li>
-                  <li>Logs</li>
-                  <li>Differences</li>
-                  <li>Recommended actions</li>
-                  <li>Terminal output</li>
-                </ul>
-              </div>
-              <div class="evidence-preview evidence-preview--html" aria-label="Illustrative sanitized HTML Report preview">
-                <div class="preview-header">
-                  <span>SAMPLE_report.html</span>
-                  <span>Version 5 Report</span>
-                </div>
-                <div class="html-mockup">
-                  <div class="html-mockup__top">
-                    <div>
-                      <span class="html-mockup__label">Scope</span>
-                      <p class="html-mockup__val">ref-server → target-server</p>
-                    </div>
-                    <div>
-                      <span class="html-mockup__label">Applications</span>
-                      <p class="html-mockup__val">APP-A · APP-B</p>
-                    </div>
-                    <div>
-                      <span class="html-mockup__label">Overall</span>
-                      <p class="html-mockup__val html-mockup__val--warn">WARNING (Review)</p>
-                    </div>
-                  </div>
-                  <div class="html-mockup__rows">
-                    <div class="html-mockup__row">
-                      <span>APP-A · Service State</span>
-                      <span class="class-tag class-tag--pass">PASS</span>
-                    </div>
-                    <div class="html-mockup__row">
-                      <span>APP-A · wrapper.conf MaxMemory</span>
-                      <span class="class-tag class-tag--warn">WARNING</span>
-                    </div>
-                    <div class="html-mockup__row">
-                      <span>APP-B · Operational Observations</span>
-                      <span class="class-tag class-tag--info">INFO</span>
-                    </div>
-                    <div class="html-mockup__row">
-                      <span>APP-B · CPS Functional Response</span>
-                      <span class="class-tag class-tag--pass">PASS</span>
-                    </div>
-                  </div>
-                </div>
               </div>
             </article>
 
@@ -1501,34 +1325,11 @@ FINDINGS SUMMARY
                 <span class="evidence-index">Artifact 04</span>
                 <h3 class="evidence-title">Copy Summary</h3>
                 <p class="evidence-desc">
-                  Concise status text ready to paste into operational updates without reformatting detailed logs.
+                  Concise validation status for Microsoft Teams, email and work-item updates. <a href="#demo">Preview in the Demo</a>.
                 </p>
-                <ul class="editorial-list editorial-list--two-col-tight">
-                  <li>Microsoft Teams</li>
-                  <li>Email</li>
-                  <li>Work items</li>
-                  <li>Status updates</li>
-                </ul>
-              </div>
-              <div class="evidence-preview evidence-preview--summary" aria-label="Illustrative sanitized Copy Summary preview">
-                <div class="preview-header">
-                  <span>Concise Text Summary</span>
-                  <span>Illustrative Sample</span>
-                </div>
-                <div class="summary-snippet">
-                  <p><strong>Migration Validator Version 5 — SAMPLE</strong></p>
-                  <p>Mode: Reference-to-Target (Read-Only) | ref-server → target-server</p>
-                  <p>Applications: APP-A, APP-B</p>
-                  <p>Summary: Core services and folders aligned; 1 wrapper.conf memory difference flagged on APP-A for engineering review.</p>
-                  <p class="summary-snippet__note">Evidence attached (TXT + HTML). Validation support only.</p>
-                </div>
               </div>
             </article>
           </div>
-
-          <p class="section-qualification reveal">
-            Evidence outputs support technical review. They are not formal cutover-approval records.
-          </p>
         </div>
       </section>
 
@@ -1536,31 +1337,24 @@ FINDINGS SUMMARY
       <section id="boundaries" class="section-surface" data-section="evidence">
         <div class="container">
           <div class="section-header reveal">
-            <p class="section-kicker">Explicit Scope Limits</p>
+            <p class="section-kicker">Current Scope Boundaries</p>
             <h2 class="section-title">What the tool does not replace</h2>
-            <p class="section-lead">
-              Clear operational boundaries are part of the design. Version 5 focuses on repeatable
-              environment evidence and leaves broader validation, remediation, and cutover decisions with
-              engineering and operations teams.
-            </p>
           </div>
 
           <ul class="boundaries-grid reveal">
-            <li>Single-server mode cannot prove Reference-to-Target parity</li>
-            <li>Customer-specific configurations may require adjustment</li>
-            <li>CPS environment mapping follows configured server-prefix conventions</li>
-            <li>CPS mapping and endpoint assumptions require broader confirmation</li>
-            <li>General <code>wrapper.conf</code> differences are reported but not automatically corrected</li>
-            <li>ActiveMQ is assessed but not installed or configured</li>
-            <li>Mule service Log On As assignments are not changed</li>
-            <li>Business transaction testing is outside scope</li>
-            <li>Control-M job-flow validation is outside scope</li>
-            <li>SFTP and downstream file-processing validation are outside scope</li>
-            <li>Database and Snowflake validation are outside scope</li>
-            <li>Anypoint Platform validation is outside scope</li>
-            <li>Production cutover authorization is outside scope</li>
-            <li>Broader regression testing is required before team adoption</li>
+            <li>Single-Server mode cannot prove Reference-to-Target parity.</li>
+            <li>The current validation rules are designed primarily for Windows-hosted Mule environments.</li>
+            <li>Customer-specific layouts and configurations may require adjustment.</li>
+            <li>CPS environment mapping and endpoint assumptions require confirmation.</li>
+            <li>General <code>wrapper.conf</code> differences are reported for engineering review rather than automatically corrected.</li>
+            <li>ActiveMQ is assessed but is not installed or configured by the tool.</li>
+            <li>Mule service Log On As assignments are not changed.</li>
+            <li>Control-M, SFTP, downstream processing, database, Snowflake, Anypoint Platform, business transaction testing and cutover authorization remain outside the current scope.</li>
           </ul>
+
+          <p class="section-qualification reveal">
+            Broader regression testing across representative environments and use cases is required before wider team adoption.
+          </p>
         </div>
       </section>
 
@@ -1568,35 +1362,33 @@ FINDINGS SUMMARY
       <section id="review" class="section-light section-review" data-section="review">
         <div class="container">
           <div class="review-header reveal">
-            <p class="section-kicker">Stakeholder Feedback</p>
-            <h2 class="section-title">The next step is technical review, not more features</h2>
+            <p class="section-kicker">Technical Review Requested</p>
+            <h2 class="section-title">Review requested on scope and practical team usage</h2>
             <p class="section-lead">
-              The current Version 5 working implementation is being submitted for technical and operational
-              review. Further development should focus only on checks and actions that provide practical
-              value to ongoing or upcoming P2P activities.
+              Version 5 is submitted for review so further development can focus on checks and actions that support P2P migrations and related Mule environment-validation activities.
             </p>
           </div>
 
           <ol class="review-questions reveal">
             <li class="review-question">
               <span class="review-question__num">01</span>
-              <p>Do the current checks align with ongoing and upcoming P2P activities?</p>
+              <p>Do the current checks align with P2P migrations and other Mule environment-validation activities?</p>
             </li>
             <li class="review-question">
               <span class="review-question__num">02</span>
-              <p>Should any checks be added, removed, or reclassified?</p>
+              <p>Should any checks be added, removed or reclassified?</p>
             </li>
             <li class="review-question">
               <span class="review-question__num">03</span>
-              <p>Should the restricted memory and staged gMSA actions remain in scope?</p>
+              <p>Should the restricted memory update and staged gMSA configuration remain in scope?</p>
             </li>
             <li class="review-question">
               <span class="review-question__num">04</span>
-              <p>Which environments are suitable for broader controlled testing?</p>
+              <p>Which environments and use cases are suitable for controlled regression testing?</p>
             </li>
             <li class="review-question">
               <span class="review-question__num">05</span>
-              <p>Are the HTML and TXT reports suitable as supporting validation evidence?</p>
+              <p>Could the tool support activities such as environment assessment, migration validation, troubleshooting, post-change verification or technical handover?</p>
             </li>
             <li class="review-question">
               <span class="review-question__num">06</span>
@@ -1621,12 +1413,15 @@ FINDINGS SUMMARY
         <div class="site-footer__brand">
           <p class="site-footer__title">Migration Validator</p>
           <p class="site-footer__meta">
-            Current Working Version 5 <span aria-hidden="true">&middot;</span> Prototype / Draft for Technical Review
+            Current Working Version 5 <span aria-hidden="true">&middot;</span> Submitted for Technical Review
+          </p>
+          <p class="site-footer__meta">
+            Prepared by Mohit Cheedella (CW) <span aria-hidden="true">&middot;</span> Private-to-Public Cloud Transformation
           </p>
         </div>
         <div class="site-footer__right">
           <p class="site-footer__disclaimer">
-            This tool supports validation and evidence collection. It does not approve production cutover or replace engineering review.
+            Validation and evidence support only. No production cutover authority.
           </p>
           <button type="button" class="back-to-top-inline" id="back-to-top-footer">
             Back to top
